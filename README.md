@@ -13,7 +13,7 @@ Each project renders straight to an Instagram-ready **1080×1920 MP4 Reel**.
 | [**`particle-reel/`**](./particle-reel) | **Particle-Assemble Image Reel.** Turns any image into a four-act Reel: **(1)** ~230,000 glowing particles swirl in on curved Bézier paths and lock into the picture, building outward from a focus point; **(2)** the mosaic melts into the crisp image under a sweep of light; **(3)** the camera pans or zooms across it while sakura petals drift and the light source twinkles; **(4)** the picture dissolves into dust blown toward the light, ending on the opening frame so it **loops seamlessly**. Works in vertical (1080×1920) and full-screen landscape (1920×1080). | Python 3.9+, NumPy, OpenCV, Pillow, imageio-ffmpeg | Ready |
 | [**`ascii-garden/`**](./ascii-garden) | **3D ASCII / Text Art.** A night garden where **everything is written in letters**: rose petals spell `rose`, tulips spell `tulip`, sunflowers ring `@ # %` seed discs with `sunflower` rays; plus lavender, marigold borders, daisies, jasmine and water lilies on a `~ -` pond. Stems are sentences climbing from the soil, the path is a sentence written on stones, and the sky is a sentence wrapped round the horizon with an `@ O o` moon. 3D points are projected into a character grid with a **z-buffer**, and the camera walks through the garden as it grows. | Python 3.9+, NumPy, OpenCV, Pillow, imageio-ffmpeg, DejaVu Sans Mono | Ready |
 | [**`whale-blow/`**](./whale-blow) | **Pointillism Ocean Animation.** A luminous humpback-shaped whale of ~25,000 dots rises from the moonlit deep, breaks the surface, blows a **V-shaped spout** that drifts into mist, arches its back, then **lifts its flukes** high (rolling to show them broadside, water streaming off the serrated trailing edge) and dives, leaving a column of bubbles. A spine + profile body with throat grooves, wing-like flippers, rim and moon lighting, light shafts, a rippling surface with a moon glint, and one particle pool for white water, spray, mist, drips and bubbles. Themes: `ocean`, `arctic`, `biolum`, `violet`. | Python 3.9+, NumPy, OpenCV, pygame-ce, imageio-ffmpeg | Ready |
-| [**`koi-pond/`**](./koi-pond) | **Procedural Realistic-Style Animation (Seamless Loop).** Five koi (**kohaku, showa, ogon, tancho, asagi**) seen from above in a sunlit pebble pond. Each skin texture is **warped onto a swimming spine** that follows its path by arc length, with a travelling S-wave, rounded shading, a wet back highlight, translucent paddling fins and a flowing tail. Moving **caustic light**, soft floor shadows, depth haze, refraction, ripple rings, lily pads with a water lily, drifting petals and sky glints. Every motion completes whole cycles in 20 s, so the last frame **equals the first, pixel for pixel**. | Python 3.9+, NumPy, OpenCV, Pillow, imageio-ffmpeg | Ready |
+| [**`fishes-in-pond/`**](./fishes-in-pond) | **Procedural Realistic-Style Animation (Seamless Loop).** Five koi (**kohaku, showa, ogon, tancho, asagi**) seen from above in a sunlit pebble pond. Each skin texture is **warped onto a swimming spine** that follows its path by arc length, with a travelling S-wave, rounded shading, a wet back highlight, translucent paddling fins and a flowing tail. Moving **caustic light**, soft floor shadows, depth haze, refraction, ripple rings, lily pads with a water lily, drifting petals and sky glints. Every motion completes whole cycles in 20 s, so the last frame **equals the first, pixel for pixel**. | Python 3.9+, NumPy, OpenCV, Pillow, imageio-ffmpeg | Ready |
 
 ## Repository Structure
 
@@ -24,7 +24,7 @@ Art-of-Code-and-Prompt/
 ├── particle-reel/        # Particle-assemble Reel for any image (vertical or landscape)
 ├── ascii-garden/         # A walk through a 3D garden written in ASCII letters and sentences
 ├── whale-blow/           # Pointillism whale: rise, spout, fluke-up, dive
-├── koi-pond/             # Koi pond from above, procedural shading, seamless 20 s loop
+├── fishes-in-pond/       # Koi pond from above, procedural shading, seamless 20 s loop
 └── README.md             # Repository overview & usage guide
 ```
 
@@ -237,10 +237,10 @@ python -m pip install numpy opencv-python pygame-ce imageio-ffmpeg
 
 ---
 
-### 🐟 `koi-pond`
+### 🐟 `fishes-in-pond`
 
 ```bash
-cd koi-pond
+cd fishes-in-pond
 ```
 
 #### Required Packages
@@ -278,7 +278,7 @@ python -m pip install numpy opencv-python pillow imageio-ffmpeg
 | `particle-reel` | 16.5 s | ~3 min |
 | `ascii-garden` | 26 s | ~2–3 min |
 | `whale-blow` | 20 s | ~1 min |
-| `koi-pond` | 20 s loop | ~4 min |
+| `fishes-in-pond` | 20 s loop | ~4 min |
 
 \*Measured on a 2-core CPU with no GPU; most machines will be faster.
 

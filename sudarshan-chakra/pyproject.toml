@@ -1,0 +1,9 @@
+[project]
+name = "sudarshan-chakra"
+version = "1.0.0"
+description = "Pointillism Sudarshan Chakra - numpy stipple engine with formation timeline, grinder sparks and mp4 export"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.26", "pygame-ce>=2.5", "imageio-ffmpeg>=0.5"]
+
+[project.optional-dependencies]
+dev = ["pytest"]

@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mountain day and night</title>
+<meta name="claude:search" content="A real-time three.js landscape where one day passes over a mountain lake: the sun rises behind snowy peaks, crosses a blue sky with drifting clouds, sets in red and gold, then the moon, stars and Milky Way come out before dawn returns. Viewers play, pause or scrub the 24-hour clock, change speed, look around, switch to a 9:16 Reel frame and record a full day as video. Also known as a day-night cycle, time-lapse landscape, procedural sky shader.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#f4f6ff;--dim:#c5cbe8;--glass:rgba(12,16,34,.55);--line:rgba(255,255,255,.22)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#000;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+button{font:600 14px Inter,system-ui,sans-serif;color:var(--ink);background:var(--glass);border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer;backdrop-filter:blur(8px)}
+button:hover{border-color:#fff}button:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+button[aria-pressed=true]{background:rgba(255,255,255,.22)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#stage{position:fixed;inset:0;display:grid;place-items:center;background:#000}
+#stage canvas{display:block;width:100%;height:100%}
+#stage.reel canvas{height:100%;width:auto;aspect-ratio:9/16;max-width:100%}
+#clock{position:fixed;top:max(16px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);text-align:center;pointer-events:none;text-shadow:0 1px 12px rgba(0,0,0,.45)}
+#time{font:600 clamp(32px,6vw,48px)/1.05 Inter,system-ui,sans-serif;letter-spacing:.02em}
+#phase{font-size:15px;color:var(--dim)}
+#bar{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(760px,calc(100% - 24px));display:grid;gap:10px;padding:12px;border-radius:22px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px)}
+#row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#scrub{width:100%;height:44px;accent-color:#ffd38a;margin:0}
+#msg{position:fixed;top:110px;left:50%;transform:translateX(-50%);font-size:14px;background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:8px 16px;opacity:0;transition:opacity .4s;pointer-events:none;white-space:nowrap}
+#msg.on{opacity:1}
+#load{position:fixed;inset:0;display:grid;place-items:center;color:var(--dim);font-size:15px;background:#05060c;transition:opacity .8s}
+@media(max-width:520px){button{padding:0 12px;font-size:13px}}
+</style>
+<div id="stage"></div>
+<div id="clock"><div id="time">05:30</div><div id="phase">Before dawn</div></div>
+<div id="bar">
+  <input id="scrub" type="range" min="0" max="24" step="0.01" value="5.5" aria-label="Time of day">
+  <div id="row">
+    <button id="play" aria-pressed="true">Pause</button>
+    <button id="speed">Speed 1×</button>
+    <button id="free" aria-pressed="false">Look around</button>
+    <button id="reel" aria-pressed="false">9:16 Reel</button>
+    <button id="rec" hidden>Record a day</button>
+  </div>
+</div>
+<div id="msg"></div>
+<div id="load">Raising the mountains…</div>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {Reflector} from 'three/addons/objects/Reflector.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+{
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const sm = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+let seed = 7; const R = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const DAY = 48;                                   // seconds for one full day at 1x
+
+// ------------------------------------------------------------------ renderer, scene, camera
+const stage = $('stage');
+const renderer = new THREE.WebGLRenderer({antialias: true, powerPreference: 'high-performance'});
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+stage.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 900);
+camera.position.set(0, 3.4, 17);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enabled = false; controls.enableDamping = true; controls.target.set(0, 6, -40);
+controls.minDistance = 4; controls.maxDistance = 40; controls.maxPolarAngle = Math.PI * 0.52;
+
+// ------------------------------------------------------------------ the shared sky (used by the dome, the terrain's haze and the clouds)
+const U = {
+  uT: {value: 0}, uHour: {value: 6}, uSun: {value: new THREE.Vector3(1, 0, -1)}, uMoon: {value: new THREE.Vector3(-1, 0, -1)},
+  uZen: {value: new THREE.Color()}, uHor: {value: new THREE.Color()}, uGlow: {value: new THREE.Color()},
+  uSunCol: {value: new THREE.Color()}, uMoonCol: {value: new THREE.Color()}, uAmb: {value: new THREE.Color()},
+  uNight: {value: 0}, uDay: {value: 1}, uShoot: {value: new THREE.Vector4(0, 0, 0, 0)},
+};
+const NOISE = `
+float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+float hash3(vec3 p){ return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
+float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y); }
+float fbm(vec2 p){ float s = 0.0, a = 0.5; for (int i = 0; i < 5; i++){ s += a * vn(p); p = mat2(1.6, 1.2, -1.2, 1.6) * p; a *= 0.5; } return s; }`;
+const SKY = `
+uniform float uT, uHour, uNight, uDay; uniform vec3 uSun, uMoon, uZen, uHor, uGlow, uSunCol, uMoonCol, uAmb; uniform vec4 uShoot;
+${NOISE}
+vec3 skyBase(vec3 d){
+  float y = max(d.y, 0.0);
+  vec3 c = mix(uHor, uZen, pow(smoothstep(-0.02, 0.7, y), 0.6));
+  float ms = max(dot(d, uSun), 0.0);
+  c += uGlow * (pow(ms, 6.0) * 0.55 + pow(ms, 48.0) * 0.6) * (1.0 - smoothstep(0.0, 0.5, y) * 0.5);     // warm glow round the sun
+  c += uGlow * 0.25 * exp(-y * 9.0);                                                                     // and along the horizon
+  return c;
+}
+vec3 skyColor(vec3 d, bool clouds){
+  vec3 c = skyBase(d);
+  float y = d.y;
+  // stars and the milky way, turning slowly through the night
+  if (uNight > 0.01 && y > 0.0) {
+    float a = uT * 0.004;
+    vec3 r = vec3(d.x * cos(a) - d.z * sin(a), d.y, d.x * sin(a) + d.z * cos(a));
+    vec3 g = r * 240.0, cell = floor(g); float h = hash3(cell);
+    float star = step(0.9965, h) * smoothstep(0.45, 0.0, length(fract(g) - 0.5)) * (0.5 + 2.5 * hash3(cell + 7.0));
+    star *= 0.6 + 0.4 * sin(uT * (2.0 + h * 4.0) + h * 60.0);
+    vec3 band = normalize(vec3(0.35, 0.65, -0.68));
+    float mw = exp(-pow(dot(r, band) / 0.16, 2.0)) * fbm(vec2(atan(r.z, r.x) * 5.0, r.y * 8.0));
+    c += (vec3(star) + vec3(0.55, 0.6, 0.85) * mw * 0.22) * uNight * smoothstep(0.0, 0.15, y);
+    // a shooting star now and then
+    if (uShoot.w > 0.0) {
+      vec3 s0 = normalize(vec3(uShoot.x, 0.55, -1.0)), dir = normalize(vec3(-0.9, -0.35, 0.1));
+      vec3 head = normalize(s0 + dir * uShoot.z * 0.5);
+      vec3 tail = normalize(s0 + dir * max(uShoot.z - 0.18, 0.0) * 0.5);
+      vec3 ab = head - tail; float tt = clamp(dot(d - tail, ab) / dot(ab, ab), 0.0, 1.0);
+      float dd = length(d - (tail + ab * tt));
+      c += vec3(0.9, 0.95, 1.0) * smoothstep(0.0025, 0.0, dd) * tt * uShoot.w * uNight * 2.0;
+    }
+  }
+  // sun disc
+  float sd = dot(d, uSun);
+  c += uSunCol * 6.0 * smoothstep(0.99965, 0.9998, sd) * smoothstep(-0.03, 0.02, uSun.y);
+  // moon: a lit disc with soft craters, and its halo
+  float md = dot(d, uMoon);
+  if (md > 0.9985) {
+    vec3 mx = normalize(cross(uMoon, vec3(0.0, 1.0, 0.0))), my = cross(mx, uMoon);
+    vec2 q = vec2(dot(d - uMoon, mx), dot(d - uMoon, my)) / 0.052;
+    float craters = fbm(q * 9.0 + 3.0);
+    vec3 mc = vec3(0.95, 0.94, 0.88) * (0.72 + 0.4 * craters);
+    c = mix(c, mc * (0.6 + 0.9 * uNight), smoothstep(0.99905, 0.99925, md) * smoothstep(-0.03, 0.03, uMoon.y));
+  }
+  c += vec3(0.55, 0.65, 0.9) * (pow(max(md, 0.0), 300.0) * 0.4 + pow(max(md, 0.0), 12.0) * 0.06) * uNight * smoothstep(-0.05, 0.05, uMoon.y);
+  // clouds on a high layer, lit by the sun at day, by the moon at night, gold and pink at the edges of day
+  if (clouds && y > 0.0) {
+    vec2 uv = d.xz / (y + 0.08) * 1.3 + vec2(uT * 0.012, uT * 0.004);
+    float n = fbm(uv * 0.55) * 0.75 + fbm(uv * 2.3) * 0.25;
+    float cov = smoothstep(0.50, 0.78, n) * smoothstep(0.0, 0.18, y);
+    float lit = 0.55 + 0.45 * smoothstep(0.45, 0.85, fbm(uv * 0.55 + uSun.xz * 0.3));
+    float toward = pow(max(dot(normalize(vec3(d.x, 0.0, d.z)), normalize(vec3(uSun.x, 0.0, uSun.z))), 0.0), 3.0);
+    vec3 dayC = mix(vec3(0.62, 0.66, 0.74), vec3(1.0), lit) * uDay;
+    vec3 edge = uGlow * (0.8 + 0.8 * toward) * (1.0 - uDay * 0.75) * (1.0 - uNight);
+    vec3 nightC = vec3(0.10, 0.12, 0.2) + uMoonCol * 0.6 * lit;
+    vec3 cc = dayC + edge * lit + nightC * uNight * 0.7;
+    c = mix(c, cc, cov * 0.92);
+  }
+  return c;
+}`;
+
+// ------------------------------------------------------------------ sky dome
+const sky = new THREE.Mesh(new THREE.SphereGeometry(600, 64, 32), new THREE.ShaderMaterial({
+  uniforms: U, side: THREE.BackSide, depthWrite: false,
+  vertexShader: `varying vec3 vD; void main(){ vD = position; gl_Position = (projectionMatrix * modelViewMatrix * vec4(position, 1.0)).xyww; }`,
+  fragmentShader: `${SKY} varying vec3 vD; void main(){ gl_FragColor = vec4(skyColor(normalize(vD), true), 1.0); }`,
+}));
+sky.renderOrder = -1;
+scene.add(sky);
+
+// ------------------------------------------------------------------ the land: a lake ringed by hills, with ranges of snowy peaks behind
+function vn2(x, z) {
+  const xi = Math.floor(x), zi = Math.floor(z), xf = x - xi, zf = z - zi;
+  const h = (a, b) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };
+  const u = xf * xf * (3 - 2 * xf), v = zf * zf * (3 - 2 * zf);
+  return (h(xi, zi) * (1 - u) + h(xi + 1, zi) * u) * (1 - v) + (h(xi, zi + 1) * (1 - u) + h(xi + 1, zi + 1) * u) * v;
+}
+function ridged(x, z) { let s = 0, a = 0.5, f = 1; for (let i = 0; i < 6; i++) { const n = 1 - Math.abs(vn2(x * f, z * f) * 2 - 1); s += a * n * n; f *= 2.03; a *= 0.5; } return s; }
+function fbm2(x, z) { let s = 0, a = 0.5, f = 1; for (let i = 0; i < 5; i++) { s += a * vn2(x * f, z * f); f *= 2.0; a *= 0.5; } return s; }
+const LAKE = {x: 0, z: -2, rx: 17, rz: 11};
+function height(x, z) {
+  const e = Math.hypot((x - LAKE.x) / LAKE.rx, (z - LAKE.z) / LAKE.rz);
+  const back = Math.max(0, -z - 12);
+  const amp = 2.2 + back * 0.33 + Math.abs(x) * 0.06;
+  let h = ridged(x * 0.022 + 3.1, z * 0.022 + 1.7) * amp * 1.6 + fbm2(x * 0.08, z * 0.08) * 1.4;
+  h += Math.max(0, 1 - Math.hypot((x + 28) / 30, (z + 95) / 22)) * 26;        // a great peak, left of centre
+  h += Math.max(0, 1 - Math.hypot((x - 34) / 26, (z + 120) / 24)) * 30;       // and a taller one far right
+  if (z > 4) h *= 0.35 + 0.1 * Math.sin(x * 0.3);                            // gentle meadow in the foreground
+  const shore = sm(0.88, 1.35, e);
+  return -0.8 * (1 - shore) + h * shore;
+}
+const tg = new THREE.PlaneGeometry(320, 300, 320, 300);
+tg.rotateX(-Math.PI / 2); tg.translate(0, 0, -120);
+{ const p = tg.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, height(p.getX(i), p.getZ(i))); }
+tg.computeVertexNormals();
+const LIT = `
+vec3 lightUp(vec3 n, vec3 base){
+  vec3 c = base * uAmb;
+  c += base * uSunCol * max(dot(n, uSun), 0.0) * smoothstep(-0.05, 0.08, uSun.y);
+  c += base * uMoonCol * max(dot(n, uMoon), 0.0) * smoothstep(-0.05, 0.08, uMoon.y);
+  return c;
+}
+vec3 haze(vec3 c, vec3 wp){
+  vec3 v = wp - cameraPosition; float d = length(v);
+  vec3 s = skyBase(normalize(vec3(v.x, max(v.y, 0.0) * 0.3 + 0.02, v.z)));
+  return mix(c, s, (1.0 - exp(-d * 0.0042)) * 0.9);
+}`;
+const terrain = new THREE.Mesh(tg, new THREE.ShaderMaterial({
+  uniforms: U,
+  vertexShader: `varying vec3 vW, vN; void main(){ vN = normal; vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+  fragmentShader: `${SKY} ${LIT} varying vec3 vW, vN;
+    void main(){
+      vec3 n = normalize(vN);
+      float slope = 1.0 - n.y;
+      float tex = fbm(vW.xz * 0.35) * 0.6 + fbm(vW.xz * 2.5) * 0.4;
+      vec3 grass = mix(vec3(0.10, 0.20, 0.07), vec3(0.22, 0.30, 0.10), tex);
+      vec3 rock = mix(vec3(0.16, 0.15, 0.15), vec3(0.32, 0.30, 0.28), tex);
+      vec3 sand = vec3(0.35, 0.30, 0.22);
+      vec3 c = mix(grass, rock, smoothstep(0.22, 0.42, slope + (vW.y - 9.0) * 0.02));
+      float snowLine = 17.0 + tex * 6.0;
+      c = mix(c, vec3(0.92, 0.94, 0.98), smoothstep(snowLine, snowLine + 3.0, vW.y) * smoothstep(0.62, 0.35, slope));
+      c = mix(sand, c, smoothstep(-0.1, 0.5, vW.y));
+      c = lightUp(n, c);
+      gl_FragColor = vec4(haze(c, vW), 1.0);
+    }`,
+}));
+scene.add(terrain);
+
+// ------------------------------------------------------------------ pines (instanced), and a cabin whose window glows at night
+const pineGeo = (() => {
+  const parts = [];
+  for (let i = 0; i < 3; i++) { const c = new THREE.ConeGeometry(0.85 - i * 0.2, 1.4, 7); c.translate(0, 1.1 + i * 0.75, 0); parts.push(c); }
+  const tr = new THREE.CylinderGeometry(0.1, 0.14, 0.9, 6); tr.translate(0, 0.45, 0); parts.push(tr);
+  const g = new THREE.BufferGeometry(); let pos = [], nor = [], col = [];
+  parts.forEach((p, k) => { const q = p.toNonIndexed(); pos.push(...q.attributes.position.array); nor.push(...q.attributes.normal.array);
+    const cc = k === 3 ? [0.22, 0.14, 0.08] : [0.06, 0.14 + 0.02 * k, 0.07]; for (let i = 0; i < q.attributes.position.count; i++) col.push(...cc); });
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  return g;
+})();
+const plain = (extra = '') => new THREE.ShaderMaterial({
+  uniforms: {...U, uWin: {value: 0}}, vertexColors: true,
+  vertexShader: `varying vec3 vW, vN, vC; void main(){ vC = color;
+      mat4 m = modelMatrix;
+      #ifdef USE_INSTANCING
+        m = modelMatrix * instanceMatrix;
+      #endif
+      vN = normalize(mat3(m) * normal); vec4 w = m * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+  fragmentShader: `${SKY} ${LIT} uniform float uWin; varying vec3 vW, vN, vC;
+    void main(){ vec3 c = lightUp(normalize(vN), vC); ${extra} gl_FragColor = vec4(haze(c, vW), 1.0); }`,
+});
+const spots = [];
+for (let i = 0; i < 900 && spots.length < 420; i++) {
+  const x = (R() - 0.5) * 120, z = -R() * 70 + 12;
+  const h = height(x, z), e = Math.hypot((x - LAKE.x) / LAKE.rx, (z - LAKE.z) / LAKE.rz);
+  const nearCam = Math.hypot(x, z - 17) < 16 || (z > 2 && Math.abs(x) < 14);         // keep the view from the shore open
+  if (e > 1.12 && h > 0.2 && h < 13 && !nearCam && !(Math.abs(x - 9) < 3 && Math.abs(z - 9) < 3)) spots.push([x, h, z]);
+}
+const pines = new THREE.InstancedMesh(pineGeo, plain(), spots.length);
+spots.forEach(([x, h, z], i) => { const s = 0.7 + R() * 0.9; pines.setMatrixAt(i, new THREE.Matrix4().compose(new THREE.Vector3(x, h - 0.1, z), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), R() * 6), new THREE.Vector3(s, s * (0.9 + R() * 0.5), s))); });
+scene.add(pines);
+// cabin
+const cabin = new THREE.Group();
+const paint = (g, c) => { const n = g.toNonIndexed(); const col = []; for (let i = 0; i < n.attributes.position.count; i++) col.push(...c); n.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); return n; };
+cabin.add(new THREE.Mesh(paint(new THREE.BoxGeometry(2.2, 1.3, 1.6).translate(0, 0.65, 0), [0.30, 0.18, 0.10]), plain()));
+const roofG = new THREE.CylinderGeometry(0, 1.5, 0.9, 4, 1); roofG.rotateY(Math.PI / 4); roofG.scale(1.05, 1, 0.8); roofG.translate(0, 1.75, 0);
+cabin.add(new THREE.Mesh(paint(roofG, [0.12, 0.08, 0.07]), plain()));
+const winMat = plain('c += vec3(1.0, 0.62, 0.25) * uWin * 3.2;');
+const win = new THREE.Mesh(paint(new THREE.PlaneGeometry(0.42, 0.38).translate(-0.45, 0.72, 0.81), [0.05, 0.04, 0.03]), winMat); cabin.add(win);
+const win2 = new THREE.Mesh(paint(new THREE.PlaneGeometry(0.42, 0.38).translate(0.45, 0.72, 0.81), [0.05, 0.04, 0.03]), winMat); cabin.add(win2);
+cabin.position.set(9, height(9, 9) - 0.05, 9); cabin.rotation.y = -0.5; scene.add(cabin);
+const cabinLight = new THREE.PointLight(0xffa860, 0, 10, 1.8); cabinLight.position.set(8.6, 1.2, 10); scene.add(cabinLight);
+
+// ------------------------------------------------------------------ the lake: a rippled mirror tinted by the water
+const lake = new Reflector(new THREE.CircleGeometry(1, 96), {
+  textureWidth: 1024, textureHeight: 1024, clipBias: 0.003,
+  shader: {
+    uniforms: {color: {value: new THREE.Color(0x7f7f7f)}, tDiffuse: {value: null}, textureMatrix: {value: null}, uT: {value: 0}, uTint: {value: new THREE.Color()}},
+    vertexShader: `uniform mat4 textureMatrix; varying vec4 vUv; varying vec3 vW;
+      void main(){ vUv = textureMatrix * vec4(position, 1.0); vW = (modelMatrix * vec4(position, 1.0)).xyz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `uniform sampler2D tDiffuse; uniform vec3 uTint; uniform float uT; varying vec4 vUv; varying vec3 vW;
+      float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+      float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
+      void main(){
+        vec2 p = vW.xz;
+        vec2 w = vec2(n(p * 1.3 + vec2(uT * 0.25, 0.0)) - 0.5, n(p * 1.7 - vec2(0.0, uT * 0.2)) - 0.5) + 0.5 * vec2(n(p * 5.0 + uT * 0.6) - 0.5, n(p * 6.0 - uT * 0.5) - 0.5);
+        vec4 uv = vUv; uv.xy += w * 0.035 * uv.w;
+        vec3 refl = texture2DProj(tDiffuse, uv).rgb;
+        vec3 v = normalize(cameraPosition - vW);
+        float fres = 0.25 + 0.75 * pow(1.0 - max(v.y, 0.0), 3.0);
+        gl_FragColor = vec4(mix(uTint, refl, fres), 1.0);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`,
+  },
+});
+lake.rotation.x = -Math.PI / 2; lake.position.set(LAKE.x, 0.0, LAKE.z); lake.scale.set(LAKE.rx * 1.08, LAKE.rz * 1.08, 1);
+scene.add(lake);
+
+// ------------------------------------------------------------------ birds by day, fireflies by night
+const BN = 14;
+const birdGeo = new THREE.BufferGeometry(); birdGeo.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(BN * 4 * 3), 3));
+const birds = new THREE.LineSegments(birdGeo, new THREE.LineBasicMaterial({color: 0x101018, transparent: true}));
+birds.frustumCulled = false; scene.add(birds);
+const birdD = [...Array(BN)].map((_, i) => ({o: new THREE.Vector3((i % 5) * 1.1 - (i % 2) * 0.6, Math.floor(i / 5) * 0.7 + R() * 0.3, -R() * 1.5), ph: R() * 6}));
+const FN = 260, fpos = new Float32Array(FN * 3), fph = new Float32Array(FN);
+for (let i = 0; i < FN; i++) { const a = R() * 6.28, e = 1.02 + R() * 0.35; fpos.set([LAKE.x + Math.cos(a) * LAKE.rx * e, 0.3 + R() * 1.6, LAKE.z + Math.sin(a) * LAKE.rz * e], i * 3); fph[i] = R() * 60; }
+const fgeo = new THREE.BufferGeometry(); fgeo.setAttribute('position', new THREE.Float32BufferAttribute(fpos, 3)); fgeo.setAttribute('aPh', new THREE.Float32BufferAttribute(fph, 1));
+const flies = new THREE.Points(fgeo, new THREE.ShaderMaterial({uniforms: {uT: U.uT, uNight: U.uNight, uPx: {value: 1}}, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  vertexShader: `uniform float uT, uNight, uPx; attribute float aPh; varying float vA;
+    void main(){ vec3 p = position + vec3(sin(uT * 0.4 + aPh), sin(uT * 0.7 + aPh * 2.0) * 0.4, cos(uT * 0.5 + aPh)) * 0.6;
+      vA = uNight * pow(max(sin(uT * (1.2 + fract(aPh) * 1.5) + aPh), 0.0), 3.0);
+      vec4 mv = viewMatrix * vec4(p, 1.0); gl_PointSize = 7.0 * uPx * 8.0 / -mv.z; gl_Position = projectionMatrix * mv; }`,
+  fragmentShader: `varying float vA; void main(){ float d = length(gl_PointCoord - 0.5); gl_FragColor = vec4(vec3(0.85, 1.0, 0.45) * pow(smoothstep(0.5, 0.0, d), 2.0) * vA * 2.0, 1.0); }`}));
+flies.frustumCulled = false; scene.add(flies);
+
+// ------------------------------------------------------------------ post: bloom (sun, moon, windows, fireflies), vignette, grain
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.45, 0.6, 0.86); composer.addPass(bloom);
+const lens = new ShaderPass({uniforms: {tDiffuse: {value: null}, uT: {value: 0}},
+  vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float uT; varying vec2 vUv;
+    float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233)) + uT) * 43758.5453); }
+    void main(){ vec4 c = texture2D(tDiffuse, vUv); vec2 q = vUv - 0.5; c.rgb *= 1.0 - dot(q, q) * 0.7; c.rgb += (h(vUv * 800.0) - 0.5) * 0.012; gl_FragColor = c; }`});
+composer.addPass(lens); composer.addPass(new OutputPass());
+
+// ------------------------------------------------------------------ the day: palettes keyed on the sun's height
+// [sun height, zenith, horizon, glow round the sun, sunlight, ambient]
+const KEYS = [
+  [-0.40, '#02040c', '#060b1a', '#000000', '#000000', '#0c1428'],
+  [-0.18, '#040818', '#0f1a36', '#1a1430', '#000000', '#121c34'],
+  [-0.06, '#121a3e', '#4a3a62', '#c0506a', '#000000', '#2a2a44'],
+  [ 0.00, '#26306a', '#c0685a', '#ff7a3a', '#ff7a40', '#4a3a48'],
+  [ 0.08, '#3d5c9c', '#f0a070', '#ffb060', '#ffb070', '#5a5a64'],
+  [ 0.22, '#3a6eb8', '#a9c8e8', '#ffe0b0', '#fff0d8', '#7088a8'],
+  [ 0.60, '#2a63b8', '#9cc4ec', '#fff4e0', '#fffaf0', '#86a0c4'],
+];
+const C = c => new THREE.Color(c);
+const KC = KEYS.map(k => [k[0], ...k.slice(1).map(C)]);
+function palette(e) {
+  let i = 0; while (i < KC.length - 2 && e > KC[i + 1][0]) i++;
+  const a = KC[i], b = KC[i + 1], k = sm(a[0], b[0], clamp(e, a[0], b[0]));
+  return [1, 2, 3, 4, 5].map(j => a[j].clone().lerp(b[j], k));
+}
+function sunDir(hour) {
+  const th = (hour - 6) / 12 * Math.PI;                    // 0 at 6:00 (rise, east/right), PI at 18:00 (set, west/left)
+  return new THREE.Vector3(Math.cos(th) * 0.75, Math.sin(th) * 0.78, -1.0).normalize();
+}
+function moonDir(hour) {
+  const th = (hour - 18.6) / 12 * Math.PI;                 // rises a little after sunset
+  return new THREE.Vector3(Math.cos(th) * 0.7, Math.sin(th) * 0.72, -1.0).normalize();
+}
+const PHASES = [[0, 'Midnight'], [1, 'Night'], [4.6, 'Before dawn'], [5.6, 'Dawn'], [6.2, 'Sunrise'], [7.2, 'Morning'], [11.3, 'Noon'],
+  [13, 'Afternoon'], [16.6, 'Golden hour'], [17.6, 'Sunset'], [18.5, 'Dusk'], [19.6, 'Night'], [23.5, 'Midnight']];
+const phaseName = h => { let n = PHASES[0][1]; for (const [t, s] of PHASES) if (h >= t) n = s; return n; };
+
+// ------------------------------------------------------------------ sizing
+let reel = false;
+function resize() {
+  let w, h;
+  if (reel) { w = 1080; h = 1920; renderer.setPixelRatio(1); } else { w = stage.clientWidth; h = stage.clientHeight; renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); }
+  renderer.setSize(w, h, !reel); composer.setSize(w, h);
+  if (reel) { renderer.domElement.style.width = ''; renderer.domElement.style.height = ''; }
+  camera.aspect = w / h; camera.fov = w / h < 0.8 ? 64 : 48; camera.updateProjectionMatrix();
+  flies.material.uniforms.uPx.value = renderer.getPixelRatio() * h / 900;
+}
+new ResizeObserver(resize).observe(stage);
+
+// ------------------------------------------------------------------ the clock
+let hour = 5.5, playing = true, speed = 1, last = performance.now(), shootAt = 0, shootT = -1;
+const SPEEDS = [0.5, 1, 2, 4];
+const look = new THREE.Vector3(0, 6, -40);
+function tick(now) {
+  requestAnimationFrame(tick);
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  if (playing) hour = (hour + dt * speed * 24 / DAY) % 24;
+  const t = now / 1000;
+  const s = sunDir(hour), m = moonDir(hour);
+  const [zen, hor, glow, sunC, amb] = palette(s.y);
+  const night = sm(-0.02, -0.2, s.y), day = sm(0.02, 0.25, s.y);
+  const moonUp = sm(-0.03, 0.08, m.y);
+  U.uT.value = t; U.uHour.value = hour; U.uSun.value.copy(s); U.uMoon.value.copy(m);
+  U.uZen.value.copy(zen); U.uHor.value.copy(hor); U.uGlow.value.copy(glow); U.uSunCol.value.copy(sunC).multiplyScalar(1.15);
+  U.uAmb.value.copy(amb).multiplyScalar(0.55).add(new THREE.Color(0.10, 0.12, 0.2).multiplyScalar(moonUp * night * 0.6));
+  U.uMoonCol.value.setRGB(0.42, 0.5, 0.75).multiplyScalar(0.55 * moonUp * night);
+  U.uNight.value = night; U.uDay.value = day;
+  // a shooting star every so often at night
+  if (night > 0.8 && t > shootAt) { shootT = t; shootAt = t + 5 + Math.random() * 7; U.uShoot.value.set(Math.random() * 1.2 - 0.3, 0, 0, 1); }
+  if (shootT > 0) { const k = (t - shootT) / 0.9; U.uShoot.value.z = k; U.uShoot.value.w = k < 1 ? Math.sin(k * Math.PI) : 0; }
+  // cabin windows light up after dusk
+  const lamp = sm(-0.02, -0.12, s.y) * (hour > 12 || hour < 5.9 ? 1 : 0);
+  winMat.uniforms.uWin.value = lamp * (0.92 + 0.08 * Math.sin(t * 7) * Math.sin(t * 3.1));
+  cabinLight.intensity = lamp * 3;
+  lake.material.uniforms.uT.value = t;
+  lake.material.uniforms.uTint.value.copy(hor).lerp(zen, 0.6).multiplyScalar(0.35);
+  lens.uniforms.uT.value = t;
+  renderer.toneMappingExposure = 0.95 + 0.35 * night;
+  bloom.strength = 0.35 + 0.25 * night;
+  // birds cross during the day
+  const bp = birdGeo.attributes.position.array, bAlpha = day * sm(0, 1, Math.sin(hour / 24 * Math.PI * 6) + 0.3);
+  birds.material.opacity = bAlpha;
+  const bx = ((t * 1.6) % 70) - 35;
+  birdD.forEach((b, i) => {
+    const c = new THREE.Vector3(bx + b.o.x, 10 + b.o.y + Math.sin(t * 0.5 + i) * 0.3, -18 + b.o.z);
+    const f = Math.sin(t * 9 + b.ph) * 0.18;
+    const L = [[-0.35, f], [0, 0], [0, 0], [0.35, f]];
+    L.forEach(([dx, dy], k) => { bp.set([c.x + dx, c.y + dy, c.z], (i * 4 + k) * 3); });
+  });
+  birdGeo.attributes.position.needsUpdate = true;
+  // camera turns to follow the sun by day and the moon by night
+  if (!controls.enabled) {
+    const target = night > 0.5 ? m : s;
+    const yaw = clamp(target.x * 0.9, -0.55, 0.55), pitch = clamp(target.y * 0.55 + 0.06, 0.04, 0.42);
+    const want = new THREE.Vector3(camera.position.x + Math.sin(yaw) * 60, camera.position.y + Math.tan(pitch) * 60, camera.position.z - Math.cos(yaw) * 60);
+    look.lerp(want, 1 - Math.exp(-dt * 0.8));
+    camera.position.set(Math.sin(t * 0.05) * 0.8, 3.4 + Math.sin(t * 0.07) * 0.2, 17);
+    camera.lookAt(look);
+  } else controls.update();
+  // clock
+  const hh = Math.floor(hour), mm = Math.floor((hour - hh) * 60);
+  $('time').textContent = `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+  $('phase').textContent = phaseName(hour);
+  if (!scrubbing) $('scrub').value = hour.toFixed(2);
+  composer.render();
+  if (rec && recStart != null && (hour - recStart + 24) % 24 > 23.9) stopRec();
+}
+
+// ------------------------------------------------------------------ controls
+let scrubbing = false;
+const msg = (s, ms = 2400) => { const m = $('msg'); m.textContent = s; m.classList.add('on'); clearTimeout(msg.t); msg.t = setTimeout(() => m.classList.remove('on'), ms); };
+$('scrub').addEventListener('input', e => { scrubbing = true; hour = parseFloat(e.target.value); });
+$('scrub').addEventListener('change', () => { scrubbing = false; });
+$('play').onclick = e => { playing = !playing; e.currentTarget.textContent = playing ? 'Pause' : 'Play'; e.currentTarget.setAttribute('aria-pressed', playing); };
+$('speed').onclick = e => { speed = SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length]; e.currentTarget.textContent = `Speed ${speed}×`; msg(`One day every ${Math.round(DAY / speed)} s`); };
+$('free').onclick = e => { controls.enabled = !controls.enabled; e.currentTarget.setAttribute('aria-pressed', controls.enabled); if (controls.enabled) { controls.target.copy(look); msg('Drag to look around, scroll to zoom'); } };
+$('reel').onclick = e => { reel = !reel; e.currentTarget.setAttribute('aria-pressed', reel); stage.classList.toggle('reel', reel); resize(); msg(reel ? '1080×1920 Reel frame' : 'Full window'); };
+addEventListener('keydown', e => { if (e.key === ' ' && e.target.tagName !== 'BUTTON' && e.target.tagName !== 'INPUT') { e.preventDefault(); $('play').click(); } });
+
+// ------------------------------------------------------------------ recording one full day, sunrise to sunrise
+let rec = null, recStart = null, chunks = [], downloads = null;
+(async () => { try { downloads = await window.claude?.use?.('downloads'); } catch (e) { downloads = null; }
+  if (downloads && window.MediaRecorder && renderer.domElement.captureStream) $('rec').hidden = false; })();
+function startRec() {
+  hour = 5.2; playing = true; $('play').textContent = 'Pause'; $('play').setAttribute('aria-pressed', 'true');
+  const types = ['video/mp4;codecs=avc1', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+  const type = types.find(x => MediaRecorder.isTypeSupported(x)) || '';
+  chunks = []; rec = new MediaRecorder(renderer.domElement.captureStream(30), {mimeType: type, videoBitsPerSecond: 16e6});
+  rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+  rec.onstop = async () => {
+    const blob = new Blob(chunks, {type: type || 'video/webm'}), ext = type.includes('mp4') ? 'mp4' : 'webm';
+    $('rec').textContent = 'Record a day';
+    try { await downloads.save({filename: `mountain-day-and-night${reel ? '-reel' : ''}.${ext}`, data: blob}); msg('Saved'); }
+    catch (e) { msg(e?.code === 'declined' ? 'Save cancelled' : 'Could not save the video here'); }
+    rec = null; recStart = null;
+  };
+  setTimeout(() => { recStart = hour; }, 200);
+  rec.start(250); $('rec').textContent = 'Recording… (tap to stop)';
+  msg(`Recording one full day (${Math.round(DAY / speed)} s)`, 3000);
+}
+function stopRec() { if (rec && rec.state !== 'inactive') rec.stop(); }
+$('rec').onclick = () => { rec ? stopRec() : startRec(); };
+
+resize();
+requestAnimationFrame(tick);
+setTimeout(() => { $('load').style.opacity = 0; setTimeout(() => $('load').remove(), 800); }, 300);
+}
+</script>
+</body>
+</html>

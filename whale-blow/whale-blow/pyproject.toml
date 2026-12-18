@@ -1,0 +1,9 @@
+[project]
+name = "whale-blow"
+version = "1.0.0"
+description = "Pointillism whale - rises, blows a spout, lifts its flukes and dives; numpy dot engine with mp4 export"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.26", "opencv-python>=4.8", "pygame-ce>=2.5", "imageio-ffmpeg>=0.5"]
+
+[project.optional-dependencies]
+dev = ["pytest"]

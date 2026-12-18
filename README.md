@@ -10,22 +10,26 @@ Each project renders straight to an Instagram-ready **1080×1920 MP4 Reel**.
 | :--- | :--- | :--- | :--- |
 | [**`sudarshan-chakra/`**](./sudarshan-chakra) | **Pointillism (Stipple) Animation.** A fire-only colour palette (`saffron`, `gold`, `ember`, `solar`) Sudarshan Chakra rendered from ~30,000 dots per frame. Floating dust spirals in along a polar path to form a 10-part wheel (core, hub, inner rings, lotus petals, spokes + jewels, beaded ring, rim, 32 extruded saw-tooth blades, flame aura, and a counter-rotating halo), followed by spin physics, rising embers, tangential grinder sparks, bloom glow, and a climax flare. | Python 3.9+, NumPy, pygame-ce, imageio-ffmpeg (H.264 MP4) | Live |
 | [**`shadow-blade/`**](./shadow-blade) | **Ink-Wash Stipple Character Animation.** An original hooded swordsman drawn in ~35,000 dots on misty paper (charcoal, paper white, maple orange). A 2D rig with **two-bone IK** arms and legs, a keyframed performance (head lift → sword draw → wind-up → rising cut → follow-through), a rust scarf and long coat that billow and lag behind his motion, and a blade that is hidden while inside the scabbard. The cut leaves a dotted **ink crescent** and **slices falling maple leaves in two**; the halves fly apart and crumble. Camera push-in, impact shake, drifting fog, and a quote that gathers from ink dust: *"When shadow / and blade unite, / no enemy stands."* | Python 3.9+, NumPy, OpenCV, Pillow, pygame-ce, imageio-ffmpeg | Ready |
-| [**`particle-reel/`**](./particle-reel) | **Particle-Assemble Image Reel.** Turns any image into a four-act Reel: **(1)** ~230,000 glowing particles swirl in on curved Bézier paths and lock into the picture, building outward from a focus point; **(2)** the mosaic melts into the crisp image under a sweep of light; **(3)** the camera pans or zooms across it while sakura petals drift and the light source twinkles; **(4)** the picture dissolves into dust blown toward the light, ending on the opening frame so it **loops seamlessly**. Works in vertical (1080×1920) and full-screen landscape (1920×1080). | Python 3.9+, NumPy, OpenCV, Pillow, imageio-ffmpeg | Ready |
+| [**`cliff_temple/`**](./cliff_temple) | **Particle-Assemble Image Reel.** Turns any image into a four-act Reel: **(1)** ~230,000 glowing particles swirl in on curved Bézier paths and lock into the picture, building outward from a focus point; **(2)** the mosaic melts into the crisp image under a sweep of light; **(3)** the camera pans or zooms across it while sakura petals drift and the light source twinkles; **(4)** the picture dissolves into dust blown toward the light, ending on the opening frame so it **loops seamlessly**. Works in vertical (1080×1920) and full-screen landscape (1920×1080). | Python 3.9+, NumPy, OpenCV, Pillow, imageio-ffmpeg | Ready |
 | [**`ascii-garden/`**](./ascii-garden) | **3D ASCII / Text Art.** A night garden where **everything is written in letters**: rose petals spell `rose`, tulips spell `tulip`, sunflowers ring `@ # %` seed discs with `sunflower` rays; plus lavender, marigold borders, daisies, jasmine and water lilies on a `~ -` pond. Stems are sentences climbing from the soil, the path is a sentence written on stones, and the sky is a sentence wrapped round the horizon with an `@ O o` moon. 3D points are projected into a character grid with a **z-buffer**, and the camera walks through the garden as it grows. | Python 3.9+, NumPy, OpenCV, Pillow, imageio-ffmpeg, DejaVu Sans Mono | Ready |
 | [**`whale-blow/`**](./whale-blow) | **Pointillism Ocean Animation.** A luminous humpback-shaped whale of ~25,000 dots rises from the moonlit deep, breaks the surface, blows a **V-shaped spout** that drifts into mist, arches its back, then **lifts its flukes** high (rolling to show them broadside, water streaming off the serrated trailing edge) and dives, leaving a column of bubbles. A spine + profile body with throat grooves, wing-like flippers, rim and moon lighting, light shafts, a rippling surface with a moon glint, and one particle pool for white water, spray, mist, drips and bubbles. Themes: `ocean`, `arctic`, `biolum`, `violet`. | Python 3.9+, NumPy, OpenCV, pygame-ce, imageio-ffmpeg | Ready |
 | [**`fishes-in-pond/`**](./fishes-in-pond) | **Procedural Realistic-Style Animation (Seamless Loop).** Five koi (**kohaku, showa, ogon, tancho, asagi**) seen from above in a sunlit pebble pond. Each skin texture is **warped onto a swimming spine** that follows its path by arc length, with a travelling S-wave, rounded shading, a wet back highlight, translucent paddling fins and a flowing tail. Moving **caustic light**, soft floor shadows, depth haze, refraction, ripple rings, lily pads with a water lily, drifting petals and sky glints. Every motion completes whole cycles in 20 s, so the last frame **equals the first, pixel for pixel**. | Python 3.9+, NumPy, OpenCV, Pillow, imageio-ffmpeg | Ready |
+| [**`trishul/`**](./trishul) | **Pointillism 3D Divine Weapon (Divine Weapons, part 2).** Shiva's Trishul in ~125,000 dots: gold ash spirals in to forge the staff, then the classic head **grows out like molten gold**: a crescent base, two flame-shaped side prongs with outward-curling tips and inner barbs, a tall leaf spear and a ruby at the heart. The head is an **embossed plate** (bright rim, two engraved filigree lines, raised spine, beading, bevelled normals) lit by a key and rim light as it turns. A **damaru** is tied at the middle of the stick with red cloth: hide heads with gold rims, red lacing, three fluttering ribbons, a 50-bead **rudraksha mala** and swinging knockers. Then **lightning strikes the centre prong**: the ruby blazes as the third eye, a shockwave rolls out and the trishul spins once; afterwards the damaru rattles with sound rings, arcs crawl over the blades and blue embers rise. Themes: `swarna`, `kailash`, `neel`, `agni`. | Python 3.9+, NumPy, OpenCV, pygame-ce, imageio-ffmpeg | Ready |
+| [**`mountain-day-and-night/`**](./mountain-day-and-night) | **Real-Time 3D Day-Night Cycle (WebGL).** One full day over a mountain lake in 48 s, looping forever: dawn glow, **sunrise behind snowy peaks**, a blue sky with drifting clouds and birds, golden hour, a red-gold **sunset**, dusk, then **night with stars, the Milky Way, a cratered moon and shooting stars**, fireflies and a cabin whose windows light up, and back to dawn. Everything is procedural and driven by one clock: noise-generated ridged mountains, a hand-written GLSL sky and cloud shader, a rippled **mirror lake** (real reflection), instanced pines, bloom, vignette and grain. The camera follows the sun by day and the moon by night. A 24-hour scrubber, speed, free look, a **9:16 Reel frame** and **Record a day** (saves a video). | three.js (r160), GLSL shaders, Reflector, EffectComposer + UnrealBloomPass, MediaRecorder | Live |
 
 ## Repository Structure
 
 ```text
 Art-of-Code-and-Prompt/
-├── sudarshan-chakra/     # Pointillism Sudarshan Chakra engine (Chitrakatha FX)
-├── shadow-blade/         # Ink-wash stipple swordsman: IK rig, sword cut, cuttable leaves, quote
-├── particle-reel/        # Particle-assemble Reel for any image (vertical or landscape)
-├── ascii-garden/         # A walk through a 3D garden written in ASCII letters and sentences
-├── whale-blow/           # Pointillism whale: rise, spout, fluke-up, dive
-├── fishes-in-pond/       # Koi pond from above, procedural shading, seamless 20 s loop
-└── README.md             # Repository overview & usage guide
+├── sudarshan-chakra/       # Pointillism Sudarshan Chakra engine (Chitrakatha FX)
+├── shadow-blade/           # Ink-wash stipple swordsman: IK rig, sword cut, cuttable leaves, quote
+├── cliff_temple/           # Particle-assemble Reel of the cliff temple (works on any image)
+├── ascii-garden/           # A walk through a 3D garden written in ASCII letters and sentences
+├── whale-blow/             # Pointillism whale: rise, spout, fluke-up, dive
+├── fishes-in-pond/         # Koi pond from above, procedural shading, seamless 20 s loop
+├── trishul/                # Pointillism Trishul: gold head, damaru, ribbons, mala, lightning strike
+├── mountain-day-and-night/ # three.js day-night cycle over a mountain lake (one HTML file)
+└── README.md               # Repository overview & usage guide
 ```
 
 ## How to Use Projects in This Repository
@@ -37,7 +41,7 @@ cd Art-of-Code-and-Prompt
 ```
 
 ### 2. Install Everything at Once (optional)
-Every project needs **Python 3.9+**. This single command covers all of them:
+Every Python project needs **Python 3.9+** (`mountain-day-and-night` only needs a browser). This single command covers all of them:
 ```bash
 python -m pip install numpy opencv-python pillow pygame-ce imageio-ffmpeg pytest
 ```
@@ -123,10 +127,10 @@ python -m pip install numpy opencv-python pillow pygame-ce imageio-ffmpeg
 
 ---
 
-### ✨ `particle-reel`
+### ✨ `cliff_temple`
 
 ```bash
-cd particle-reel
+cd cliff_temple
 ```
 
 #### Required Packages
@@ -269,16 +273,81 @@ python -m pip install numpy opencv-python pillow imageio-ffmpeg
 
 ---
 
+### 🔱 `trishul`
+
+```bash
+cd trishul
+```
+
+#### Required Packages
+```bash
+python -m pip install numpy opencv-python pygame-ce imageio-ffmpeg
+```
+
+#### Commands
+* **Interactive Window:**
+  ```bash
+  python main.py
+  ```
+* **Export the Instagram Reel (1080×1920, 20 s):**
+  ```bash
+  python main.py --export trishul_reel.mp4 --size 1080x1920 --seconds 20
+  ```
+* **Silver Version, Twice as Fast:**
+  ```bash
+  python main.py --export trishul_fast.mp4 --size 1080x1920 --theme kailash --time-scale 2 --seconds 10
+  ```
+
+#### Common CLI Options
+`--size 1080x1920` · `--fps 30` · `--seconds 20` · `--seed 11` · `--theme swarna|kailash|neel|agni` · `--time-scale 1.0` · `--density 1.0` (0.6 = faster) · `--arcs 5` · `--no-bloom` · `--fullscreen`
+
+#### Interactive Controls
+* **ENTER:** Replay from the ash · **L:** Another lightning strike (once formed) · **N:** New seed
+* **← / →:** Turn the trishul · **Shift + →:** Skip 2 s · **T:** Change theme · **SPACE:** Pause
+* **S:** Screenshot → `screenshots/` · **R:** Start/stop recording → `recordings/` · **H:** HUD · **F:** Fullscreen · **ESC:** Quit
+
+*Timeline: ash 0–1.5 s → staff forms 1–5.6 s → head grows 5.8–9.4 s → damaru, ribbons and mala 8.6–11.8 s → charge 11–12.2 s → **strike 12.2 s** → awake from 14 s. The head outline lives in `trishulfx/head.py` (`OUTER`, `INNER_TOP`, `INNER_LOW`, `spear_polygon`).*
+
+---
+
+### 🌄 `mountain-day-and-night`
+
+```bash
+cd mountain-day-and-night
+```
+
+#### Required Packages
+None: it is a single `index.html` that loads three.js from the jsDelivr CDN (internet needed on first load).
+
+#### Commands
+* **Open it:** double-click `index.html` (Chrome or Edge), or serve the folder if the page stays blank:
+  ```bash
+  npx serve .
+  # or
+  python -m http.server 8000      # then open http://localhost:8000
+  ```
+
+#### Controls
+* **Time slider:** jump to any hour · **Play / Pause** (or **SPACE**) · **Speed:** 0.5× / 1× / 2× / 4×
+* **Look around:** drag to orbit, scroll to zoom · **9:16 Reel:** exact 1080×1920 frame
+* **Record a day:** captures one full sunrise-to-sunrise loop as a video (when the page offers saving)
+
+*Tweak at the top of the script: `DAY = 48` (seconds per day), `KEYS` (sky colours for each sun height), `height()` (mountain shapes; the two `+=` lines are the big peaks).*
+
+---
+
 ## Render Times (approximate, 1080×1920 at 30 fps)
 
 | Project | Length | Render time* |
 | :--- | :--- | :--- |
 | `sudarshan-chakra` | 20–22 s | ~1 min |
 | `shadow-blade` | 20 s | ~2 min |
-| `particle-reel` | 16.5 s | ~3 min |
+| `cliff_temple` | 16.5 s | ~3 min |
 | `ascii-garden` | 26 s | ~2–3 min |
 | `whale-blow` | 20 s | ~1 min |
 | `fishes-in-pond` | 20 s loop | ~4 min |
+| `trishul` | 20 s | ~1–2 min |
+| `mountain-day-and-night` | 48 s per day (real time) | records live in the browser |
 
 \*Measured on a 2-core CPU with no GPU; most machines will be faster.
 

@@ -16,20 +16,26 @@ Each project renders straight to an Instagram-ready **1080×1920 MP4 Reel**.
 | [**`fishes-in-pond/`**](./fishes-in-pond) | **Procedural Realistic-Style Animation (Seamless Loop).** Five koi (**kohaku, showa, ogon, tancho, asagi**) seen from above in a sunlit pebble pond. Each skin texture is **warped onto a swimming spine** that follows its path by arc length, with a travelling S-wave, rounded shading, a wet back highlight, translucent paddling fins and a flowing tail. Moving **caustic light**, soft floor shadows, depth haze, refraction, ripple rings, lily pads with a water lily, drifting petals and sky glints. Every motion completes whole cycles in 20 s, so the last frame **equals the first, pixel for pixel**. | Python 3.9+, NumPy, OpenCV, Pillow, imageio-ffmpeg | Ready |
 | [**`trishul/`**](./trishul) | **Pointillism 3D Divine Weapon (Divine Weapons, part 2).** Shiva's Trishul in ~125,000 dots: gold ash spirals in to forge the staff, then the classic head **grows out like molten gold**: a crescent base, two flame-shaped side prongs with outward-curling tips and inner barbs, a tall leaf spear and a ruby at the heart. The head is an **embossed plate** (bright rim, two engraved filigree lines, raised spine, beading, bevelled normals) lit by a key and rim light as it turns. A **damaru** is tied at the middle of the stick with red cloth: hide heads with gold rims, red lacing, three fluttering ribbons, a 50-bead **rudraksha mala** and swinging knockers. Then **lightning strikes the centre prong**: the ruby blazes as the third eye, a shockwave rolls out and the trishul spins once; afterwards the damaru rattles with sound rings, arcs crawl over the blades and blue embers rise. Themes: `swarna`, `kailash`, `neel`, `agni`. | Python 3.9+, NumPy, OpenCV, pygame-ce, imageio-ffmpeg | Ready |
 | [**`mountain-day-and-night/`**](./mountain-day-and-night) | **Real-Time 3D Day-Night Cycle (WebGL).** One full day over a mountain lake in 48 s, looping forever: dawn glow, **sunrise behind snowy peaks**, a blue sky with drifting clouds and birds, golden hour, a red-gold **sunset**, dusk, then **night with stars, the Milky Way, a cratered moon and shooting stars**, fireflies and a cabin whose windows light up, and back to dawn. Everything is procedural and driven by one clock: noise-generated ridged mountains, a hand-written GLSL sky and cloud shader, a rippled **mirror lake** (real reflection), instanced pines, bloom, vignette and grain. The camera follows the sun by day and the moon by night. A 24-hour scrubber, speed, free look, a **9:16 Reel frame** and **Record a day** (saves a video). | three.js (r160), GLSL shaders, Reflector, EffectComposer + UnrealBloomPass, MediaRecorder | Live |
+| [**`om/`**](./om) | **Pointillism Sun Medallion (Divine series, part 3).** A sacred **ॐ** (set in Noto Sans Devanagari Black, the true letterform) inside a sun ring of **24 curling flame tongues**, drawn in ~165,000 dots. Ash swirls into the ring, the flames **ignite and grow outward**, and the Om is **written in light** left to right, with the chandrabindu forming last. The medallion resonates (sound rings, trembling) and then **awakens**: the bindu blazes, a shockwave rolls out, god rays burst and it spins once. Afterwards the sun wheel turns, flames flicker, embers rise and the Om **pulses with every chant**. Every shape is an **embossed plate** from OpenCV distance fields (rim, engraved filigree, raised spines, bevel lighting), with a 60-bead ring and a lotus mandala behind. Themes: `surya`, `chandra`, `neel`, `agni`. | Python 3.9+, NumPy, OpenCV, Pillow, pygame-ce, imageio-ffmpeg | Ready |
+| [**`ascii-solarsystem/`**](./ascii-solarsystem) | **Ray-Traced ASCII Art.** The whole solar system written in **coloured characters**: one ray per character (120 × 120 grid) picks a symbol from a 69-step density ramp. The Sun boils with granulation, sunspots and a corona; Earth has continents, clouds, polar ice, **city lights on its night side** and the Moon; Jupiter has its bands, the **Great Red Spot** and four Galilean moons; Saturn's rings show the **Cassini gap** and the planet's shadow; Uranus spins on its side. Plus a 3,200-rock asteroid belt, a comet whose tail points away from the Sun, orbit lines, stars and the Milky Way. An 8-shot camera tour follows each planet from its lit side while a terminal panel types out **real facts**. Themes: `color`, `phosphor`, `amber`. | Python 3.9+, NumPy, OpenCV, Pillow, pygame-ce, imageio-ffmpeg, DejaVu Sans Mono | Ready |
+| [**`floating-temple-island/`**](./floating-temple-island) | **Cinematic 3D Scene (WebGL).** A Hindu temple on a sky island: a curved shikhara with kalash and a fluttering saffron flag, a pillared porch with a glowing doorway, a stepped plinth ringed by **15 flickering diyas**, trees, a pond and a stream that pours off the rim as a **2,600-drop waterfall**, hanging roots, clouds, orbiting rocks, birds and fireflies. **Four times of day** (dawn, day, sunset, night with stars and moon) blend through one clock; soft shadows follow the sun or moon. Three camera modes: **Cinematic** (a 9-shot tour through every practical angle: fly-in, low angle, detail, push-in, tilt-up, bird's-eye, orbit, silhouette, wide reveal), **Orbit** and **Free look**. A 9:16 Reel frame, in-browser recording, and a frame-perfect `?film` mode for rendering MP4s. | three.js (r160), ES modules, OrbitControls, PCF soft shadows, MediaRecorder | Ready |
 
 ## Repository Structure
 
 ```text
 Art-of-Code-and-Prompt/
-├── sudarshan-chakra/       # Pointillism Sudarshan Chakra engine (Chitrakatha FX)
-├── shadow-blade/           # Ink-wash stipple swordsman: IK rig, sword cut, cuttable leaves, quote
-├── cliff_temple/           # Particle-assemble Reel of the cliff temple (works on any image)
-├── ascii-garden/           # A walk through a 3D garden written in ASCII letters and sentences
-├── whale-blow/             # Pointillism whale: rise, spout, fluke-up, dive
-├── fishes-in-pond/         # Koi pond from above, procedural shading, seamless 20 s loop
-├── trishul/                # Pointillism Trishul: gold head, damaru, ribbons, mala, lightning strike
-├── mountain-day-and-night/ # three.js day-night cycle over a mountain lake (one HTML file)
-└── README.md               # Repository overview & usage guide
+├── sudarshan-chakra/         # Pointillism Sudarshan Chakra engine (Chitrakatha FX)
+├── shadow-blade/             # Ink-wash stipple swordsman: IK rig, sword cut, cuttable leaves, quote
+├── cliff_temple/             # Particle-assemble Reel of the cliff temple (works on any image)
+├── ascii-garden/             # A walk through a 3D garden written in ASCII letters and sentences
+├── whale-blow/               # Pointillism whale: rise, spout, fluke-up, dive
+├── fishes-in-pond/           # Koi pond from above, procedural shading, seamless 20 s loop
+├── trishul/                  # Pointillism Trishul: gold head, damaru, ribbons, mala, lightning strike
+├── mountain-day-and-night/   # three.js day-night cycle over a mountain lake (one HTML file)
+├── om/                       # Pointillism Om sun medallion: written in light, awakening, chant pulses
+├── ascii-solarsystem/        # Ray-traced solar system in coloured ASCII characters, 8-shot tour
+├── floating-temple-island/   # three.js temple on a sky island: 4 times of day, cinematic shot list
+└── README.md                 # Repository overview & usage guide
 ```
 
 ## How to Use Projects in This Repository
@@ -41,7 +47,7 @@ cd Art-of-Code-and-Prompt
 ```
 
 ### 2. Install Everything at Once (optional)
-Every Python project needs **Python 3.9+** (`mountain-day-and-night` only needs a browser). This single command covers all of them:
+Every Python project needs **Python 3.9+** (`mountain-day-and-night` and `floating-temple-island` only need a browser). This single command covers all of them:
 ```bash
 python -m pip install numpy opencv-python pillow pygame-ce imageio-ffmpeg pytest
 ```
@@ -336,6 +342,107 @@ None: it is a single `index.html` that loads three.js from the jsDelivr CDN (int
 
 ---
 
+### ॐ `om`
+
+```bash
+cd om
+```
+
+#### Required Packages
+```bash
+python -m pip install numpy opencv-python pillow pygame-ce imageio-ffmpeg
+```
+*The Om font (Noto Sans Devanagari Black, SIL Open Font License) is bundled in `fonts/`.*
+
+#### Commands
+* **Interactive Window:**
+  ```bash
+  python main.py
+  ```
+* **Export the Instagram Reel (1080×1920, 22 s):**
+  ```bash
+  python main.py --export om_reel.mp4 --size 1080x1920 --seconds 22
+  ```
+* **Silver Moon Version:**
+  ```bash
+  python main.py --export om_chandra.mp4 --size 1080x1920 --seconds 22 --theme chandra
+  ```
+
+#### Common CLI Options
+`--size 1080x1920` · `--fps 30` · `--seconds 22` · `--seed 11` · `--theme surya|chandra|neel|agni` · `--time-scale 1.0` · `--density 1.0` (0.6 = faster) · `--chant 1.6` (seconds between Om pulses) · `--no-bloom` · `--fullscreen`
+
+#### Interactive Controls
+* **ENTER:** Replay from the ash · **A:** Awaken again (once formed) · **N:** New seed
+* **← / →:** Turn the medallion · **Shift + →:** Skip 2 s · **T:** Change theme · **SPACE:** Pause
+* **S:** Screenshot → `screenshots/` · **R:** Start/stop recording → `recordings/` · **H:** HUD · **F:** Fullscreen · **ESC:** Quit
+
+*Timeline: ash 0–1.5 s → ring forms 1–4.6 s → flames grow 4.2–7.6 s → Om written 6.4–10 s → chandrabindu 9.8–11 s → resonance 11–12.2 s → **awakening 12.2 s** → alive from 14 s. The artwork (glyph, ring, flame shape, number of flames) lives in `omfx/plate.py`.*
+
+---
+
+### 🪐 `ascii-solarsystem`
+
+```bash
+cd ascii-solarsystem
+```
+
+#### Required Packages
+```bash
+python -m pip install numpy opencv-python pillow pygame-ce imageio-ffmpeg
+```
+
+#### Commands
+* **Interactive Window:**
+  ```bash
+  python main.py
+  ```
+* **Export the Instagram Reel (1080×1920, one full 36 s tour):**
+  ```bash
+  python main.py --export solar_reel.mp4 --size 1080x1920
+  ```
+* **Green Terminal Version:**
+  ```bash
+  python main.py --export solar_green.mp4 --size 1080x1920 --theme phosphor
+  ```
+
+#### Common CLI Options
+`--size 1080x1920` (= 120 × 120 characters) · `--fps 30` · `--seconds` (default one tour) · `--theme color|phosphor|amber` · `--glow 0.55` (0 = pure text) · `--orbit-speed 1.0` · `--time-scale 1.0` · `--no-hud` · `--seed 7` · `--fullscreen`
+
+#### Interactive Controls
+* **SPACE:** Pause · **ENTER:** Restart the tour · **← / →:** Skip back / forward 3 s
+* **T:** Theme (colour → phosphor → amber) · **H:** HUD on/off · **S:** Screenshot · **R:** Record · **F:** Fullscreen · **ESC:** Quit
+
+*Tour: whole system → inner planets → Earth and the Moon → Mars → Jupiter and its moons → Saturn and its rings → the ice giants → pull-back. Shots are in `solar/camera.py`; planets, surfaces and facts in `solar/bodies.py`. Distances and sizes are squeezed to fit, but order, colours, relative speeds, tilts and the facts are real.*
+
+---
+
+### 🛕 `floating-temple-island`
+
+```bash
+cd floating-temple-island
+```
+
+#### Required Packages
+None: it runs in the browser and loads three.js from the jsDelivr CDN (internet needed on first load). It uses ES modules, so **serve the folder** instead of double-clicking:
+
+#### Commands
+* **Open it:**
+  ```bash
+  npx serve .
+  # or
+  python -m http.server 8000      # then open http://localhost:8000
+  ```
+* **Render a frame-perfect MP4:** open `index.html?film`; the page exposes `window.film.render(t)` (returns the exact frame at time `t` as a JPEG), which a headless browser can call at 30 fps and pipe to ffmpeg.
+
+#### Controls
+* **Camera:** `Cinematic` / `Orbit` / `Free look` (keys **1 2 3**); in Free look drag to rotate, scroll to zoom, right-drag to pan
+* **Time of day:** `Dawn` · `Day` · `Sunset` · `Night` · `Cycle` (lets the day pass)
+* **Pause** (**SPACE**) · **9:16 Reel** (exact 1080×1920 frame) · **Record Reel** (films the cinematic tour and saves it)
+
+*Cinematic tour (36 s): fly-in through clouds (day) → beneath the island → waterfall → push-in to the door (golden hour) → tilt-up the shikhara (sunset) → bird's-eye (dusk) → orbit (night) → silhouette (dawn) → wide reveal (morning). Edit the shots in `js/cinema.js` and the looks in `js/time.js`.*
+
+---
+
 ## Render Times (approximate, 1080×1920 at 30 fps)
 
 | Project | Length | Render time* |
@@ -348,6 +455,9 @@ None: it is a single `index.html` that loads three.js from the jsDelivr CDN (int
 | `fishes-in-pond` | 20 s loop | ~4 min |
 | `trishul` | 20 s | ~1–2 min |
 | `mountain-day-and-night` | 48 s per day (real time) | records live in the browser |
+| `om` | 22 s | ~1–2 min |
+| `ascii-solarsystem` | 36 s | ~1.5 min |
+| `floating-temple-island` | 36 s tour (real time) | records live in the browser, or ~7 min frame by frame with `?film` |
 
 \*Measured on a 2-core CPU with no GPU; most machines will be faster.
 

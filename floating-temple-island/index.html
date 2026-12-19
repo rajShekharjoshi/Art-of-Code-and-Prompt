@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Floating Temple Island</title>
+<meta name="claude:search" content="A three.js 3D scene of a Hindu temple on a floating sky island, with a waterfall pouring off the edge, clouds, orbiting rocks, birds by day and oil lamps, stars and fireflies at night. Switch between dawn, day, sunset and night, watch a cinematic shot list, orbit freely, frame it as a 9:16 Reel and record it as a video. Also known as a sky island, floating island temple, low-poly mandir.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage"></div>
+
+<header class="info">
+  <h1>Floating Temple Island</h1>
+  <p>A temple on an island adrift in the sky. Watch the cinematic tour, or pick a time of day and look around yourself.</p>
+  <div class="now"><span id="tod">Sunset</span><span id="shot"></span></div>
+</header>
+
+<nav class="bar" aria-label="Controls">
+  <div class="group" role="group" aria-label="Camera">
+    <button data-mode="cinema" aria-pressed="true">Cinematic</button>
+    <button data-mode="orbit" aria-pressed="false">Orbit</button>
+    <button data-mode="free" aria-pressed="false">Free look</button>
+  </div>
+  <div class="group" id="todRow" role="group" aria-label="Time of day">
+    <button data-tod="dawn" aria-pressed="false">Dawn</button>
+    <button data-tod="day" aria-pressed="false">Day</button>
+    <button data-tod="sunset" aria-pressed="false">Sunset</button>
+    <button data-tod="night" aria-pressed="false">Night</button>
+    <button id="cycle" aria-pressed="false">Cycle</button>
+  </div>
+  <div class="group">
+    <button id="pause">Pause</button>
+    <button id="reel" aria-pressed="false">9:16 Reel</button>
+    <button id="rec">Record Reel</button>
+  </div>
+</nav>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -22,6 +22,9 @@ Each project renders straight to an Instagram-ready **1080×1920 MP4 Reel**.
 | [**`shri-yantra/`**](./shri-yantra) | **Sacred-Geometry Dot Art (Divine series, part 4).** The **Shri Yantra** built from its **exact geometry** (the published five-parameter construction: nine interlocking triangles, four upward and five downward, meeting in triple points) and drawn in evenly spaced dots of cool light. A pen of light draws the triangles from the bindu outward, the chambers fill with colour in a wave, the **8-petal and 16-petal lotuses** unfold, the **trivritta** sweeps round and the **bhupura** is drawn from its four gates. Lines are bead chains and fills sit on a **hexagonal lattice** with a clear margin, so **no dot ever overlaps another**; the yantra stays square-on so the bhupura is a true square. Then it breathes: light waves ripple from the bindu, the **marma points** twinkle, the lotus rings counter-rotate and श्री यन्त्र appears. Themes: `aurora`, `ocean`, `lotus`, `emerald`. | Python 3.9+, NumPy, OpenCV, Pillow, pygame-ce, imageio-ffmpeg | Ready |
 | [**`ascii-chess-immortal-game/`**](./ascii-chess-immortal-game) | **ASCII Chess Animation (Chess, part 1).** **The Immortal Game** (Anderssen vs Kieseritzky, London 1851) played move by move in **coloured characters** on a 120 × 120 grid. The checkered board sweeps in (blue hatching on dark squares, dots on light), hand-drawn **9 × 5 ASCII pieces** drop into place, and all **45 moves** are played: pieces slide and lift, the last move is highlighted, **captured pieces burst into characters**, checks flash on the king and the move list types itself. It ends on a big **CHECKMATE** banner: White sacrifices both rooks, a bishop and the queen and mates with three minor pieces (23. Be7#). Every move is **verified by python-chess**. Themes: `color`, `phosphor`, `amber`. | Python 3.9+, NumPy, OpenCV, Pillow, python-chess, pygame-ce, imageio-ffmpeg, DejaVu fonts | Ready |
 | [**`ascii-chess-champions/`**](./ascii-chess-champions) | **ASCII Honour Cards (Chess, part 2).** All **19 undisputed World Chess Champions**, from **#1 Wilhelm Steinitz (1886)** to **#19 Javokhir Sindarov (2026)**, in coloured characters. A "WORLD CHAMPIONS" title opens it, then each card **decodes in from scrambled glyphs**: a king emblem, the champion's number, the name in **big ASCII letters** (typeset with a real font, then turned into `#`, `*`, `.`), full name, country, every reign, and a **1886–2026 timeline** that highlights that reign. It ends with a **roll call** of all nineteen and a note on the 1993–2006 split title. Themes: `color`, `phosphor`, `amber`. | Python 3.9+, NumPy, OpenCV, Pillow, pygame-ce, imageio-ffmpeg, DejaVu fonts | Ready |
+| [**`ascii-image-generator/`**](./ascii-image-generator) | **Image → ASCII Art Tool.** Turns **any picture into coloured ASCII art**, saved as a PNG at the **same size**, with the **same background colour** and **image colours**. It finds the background from the border (transparent PNGs stay transparent), picks **subject mode** (plain backgrounds kept exactly) or **photo mode** (ink from brightness) automatically, and chooses each character by its **measured ink coverage**. Extras: outlines drawn with `/ \ \| -`, word-fill with your own text, 7 character sets, presets. **`python main.py` opens an interface in your browser** with a live preview and exports to **PNG, TXT, animated GIF** (Reveal / Decode / Shimmer / Rain) and **512 × 512 stickers** (PNG / WebP, die-cut with a white border). Files go straight into your Downloads folder. | Python 3.9+, NumPy, OpenCV, Pillow; HTML/JS interface with gifenc | Ready |
+| [**`samudra-manthan/`**](./samudra-manthan) | **ASCII Mythology Film.** The **Churning of the Ocean** from the Puranas, told in coloured ASCII on a 135 × 137 character grid. **Mount Mandara** rises from the sea, **Kurma** the tortoise holds it, **Vasuki** coils round it while the **Devas** (gold) and **Asuras** (red) pull, a whirlpool turns the ocean to **milk**, **Halahala** rises and is drawn into Shiva's blue light, then the treasures take their places in the sky (**Chandra**, **Kaustubha**, **Kalpavriksha**, **Lakshmi** on a lotus) before the **Amrit kalash** rises in golden rays. Scenery is built from mathematical fields (wave phase, spiral arms, ridge angles) with depth layering; readable captions are drawn in a larger character layer placed above Instagram's caption area. | Python 3.9+, NumPy, OpenCV, Pillow, pygame-ce, imageio-ffmpeg, DejaVu fonts | Ready |
+| [**`shiva-line-art/`**](./shiva-line-art) | **Animated Line Art.** Turns a picture into a **detailed ink line drawing** (CLAHE contrast, bilateral smoothing, **XDoG** ink filter, speck removal) and animates it as **941 gold pen strokes that bloom outward from the third eye**. Each stroke is a traced skeleton path that reveals the real ink line beneath it, so every detail and line weight is kept. At the end the painting's colours glow in under the lines with the title **HAR HAR MAHADEV**, then it fades for a clean loop. Also saves three stills (black-on-white paper, gold on dark, colour). Works with any image via `--image`. | Python 3.9+, NumPy, OpenCV, Pillow, scikit-image, cairocffi, imageio-ffmpeg | Ready |
 
 ## Repository Structure
 
@@ -41,6 +44,9 @@ Art-of-Code-and-Prompt/
 ├── shri-yantra/              # Exact-geometry Shri Yantra in evenly spaced dots of cool light
 ├── ascii-chess-immortal-game/  # The Immortal Game (1851), all 45 moves in coloured ASCII
 ├── ascii-chess-champions/    # All 19 World Chess Champions as ASCII honour cards
+├── ascii-image-generator/    # Any image -> coloured ASCII art (PNG / GIF / sticker), with a browser interface
+├── samudra-manthan/          # The Churning of the Ocean, told in coloured ASCII
+├── shiva-line-art/           # Detailed line art drawn by pen strokes blooming from the third eye
 └── README.md                 # Repository overview & usage guide
 ```
 
@@ -55,7 +61,7 @@ cd Art-of-Code-and-Prompt
 ### 2. Install Everything at Once (optional)
 Every Python project needs **Python 3.9+** (`mountain-day-and-night` and `floating-temple-island` only need a browser). This single command covers all of them:
 ```bash
-python -m pip install numpy opencv-python pillow pygame-ce imageio-ffmpeg chess pytest
+python -m pip install numpy opencv-python pillow pygame-ce imageio-ffmpeg chess scikit-image cairocffi pytest
 ```
 *`imageio-ffmpeg` bundles its own ffmpeg, so nothing else needs installing. Each project's own requirements are listed below.*
 
@@ -560,6 +566,107 @@ python -m pip install numpy opencv-python pillow chess pygame-ce imageio-ffmpeg
 
 ---
 
+### 🔤 `ascii-image-generator`
+
+```bash
+cd ascii-image-generator
+```
+
+#### Required Packages
+```bash
+python -m pip install numpy opencv-python pillow
+```
+*DejaVu Sans Mono is bundled in `fonts/`; the GIF encoder (gifenc, MIT) is bundled in `web/`.*
+
+#### Commands
+* **Open the Interface (browser, served from your own computer):**
+  ```bash
+  python main.py
+  ```
+  Choose, drop or paste an image, adjust it with a live preview, then **Save PNG / .txt / GIF / sticker**. Files go to your **Downloads** folder. Press **Ctrl+C** in the terminal to stop.
+* **Convert Directly (no interface):**
+  ```bash
+  python main.py photo.jpg                          # -> photo_ascii.png next to it
+  python main.py logo.png --edges --cols 200        # more detail, outlines
+  python main.py art.png --text "OM NAMAH SHIVAYA "  # fill with your own words
+  python main.py images/ -o out/ --txt              # a whole folder, plus .txt copies
+  python main.py --pick                             # choose images in a file window
+  ```
+
+#### Common CLI Options
+`--cols 150` · `--charset detailed|standard|minimal|blocks|binary|dots|letters|"your chars"` · `--text "..."` · `--color color|mono|gray` · `--fg #33ff66` · `--bg auto|transparent|#101820` · `--mode auto|subject|photo` · `--edges` · `--under 0.2` · `--fill 0.3` · `--gamma 0.8` · `--boost 1.15` · `--scale` · `--txt`
+
+*Stickers: on iPhone (iOS 17+), open the PNG in Photos, touch and hold, and tap **Add Sticker**. WhatsApp adds stickers in packs of 3+ through a sticker-maker app (use the WebP files). Telegram: send the WebP to the @Stickers bot.*
+
+---
+
+### 🌊 `samudra-manthan`
+
+```bash
+cd samudra-manthan
+```
+
+#### Required Packages
+```bash
+python -m pip install numpy opencv-python pillow pygame-ce imageio-ffmpeg
+```
+
+#### Commands
+* **Interactive Window:**
+  ```bash
+  python main.py
+  ```
+* **Export the Instagram Reel (1080×1920, ~47 s):**
+  ```bash
+  python main.py --export samudra_manthan.mp4
+  ```
+* **Green Terminal Version:**
+  ```bash
+  python main.py --export manthan_green.mp4 --theme phosphor
+  ```
+
+#### Common CLI Options
+`--size 1080x1920` (= 135 × 137 characters) · `--fps 30` · `--theme color|phosphor|amber` · `--glow 0.55` · `--seconds` · `--fullscreen`
+
+#### Interactive Controls
+* **SPACE:** Pause · **ENTER:** Restart · **← / →:** Skip 3 s · **T:** Theme · **R:** Record · **S:** Screenshot · **F:** Fullscreen · **ESC:** Quit
+
+*Timeline: title 0–4.6 s → Mandara rises 4.2–9 s → Kurma 8.6–12 s → Vasuki, Devas and Asuras 11.6–16 s → the churning, the ocean turns to milk 15.4–21 s → Halahala 21–27 s → Chandra, Kaustubha, Kalpavriksha, Lakshmi 27–38 s → Amrit kalash and the AMRIT title 38.6–47 s.*
+
+---
+
+### 🔱 `shiva-line-art`
+
+```bash
+cd shiva-line-art
+```
+
+#### Required Packages
+```bash
+python -m pip install numpy opencv-python pillow scikit-image cairocffi imageio-ffmpeg
+```
+
+#### Commands
+* **Export the Instagram Reel (1080×1920, ~18 s):**
+  ```bash
+  python main.py --export shiva_line_art.mp4
+  ```
+* **Save the Line Art as Images:**
+  ```bash
+  python main.py --stills      # line_art_paper.png, line_art_gold.png, line_art_colour.png
+  ```
+* **Use Your Own Image:**
+  ```bash
+  python main.py --image your_picture.png --export my_reel.mp4
+  ```
+
+#### Common CLI Options
+`--image shiva.png` · `--size 1080x1920` · `--fps 30` · `--export FILE.mp4` · `--stills`
+
+*Higher-resolution source images give finer lines. Pipeline: upscale → CLAHE → bilateral filter → XDoG ink → speck removal → skeleton → traced strokes → timed reveal from the third eye.*
+
+---
+
 ## Render Times (approximate, 1080×1920 at 30 fps)
 
 | Project | Length | Render time* |
@@ -578,6 +685,9 @@ python -m pip install numpy opencv-python pillow chess pygame-ce imageio-ffmpeg
 | `shri-yantra` | 26 s | ~4–5 min |
 | `ascii-chess-immortal-game` | ~35 s | ~1 min |
 | `ascii-chess-champions` | ~57 s | ~1.5 min |
+| `ascii-image-generator` | still image / GIF | instant / a few seconds |
+| `samudra-manthan` | ~47 s | ~1.5–2 min |
+| `shiva-line-art` | ~18 s | ~45 s |
 
 \*Measured on a 2-core CPU with no GPU; most machines will be faster.
 

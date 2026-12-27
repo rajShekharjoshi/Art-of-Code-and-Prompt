@@ -25,6 +25,10 @@ Each project renders straight to an Instagram-ready **1080×1920 MP4 Reel**.
 | [**`ascii-image-generator/`**](./ascii-image-generator) | **Image → ASCII Art Tool.** Turns **any picture into coloured ASCII art**, saved as a PNG at the **same size**, with the **same background colour** and **image colours**. It finds the background from the border (transparent PNGs stay transparent), picks **subject mode** (plain backgrounds kept exactly) or **photo mode** (ink from brightness) automatically, and chooses each character by its **measured ink coverage**. Extras: outlines drawn with `/ \ \| -`, word-fill with your own text, 7 character sets, presets. **`python main.py` opens an interface in your browser** with a live preview and exports to **PNG, TXT, animated GIF** (Reveal / Decode / Shimmer / Rain) and **512 × 512 stickers** (PNG / WebP, die-cut with a white border). Files go straight into your Downloads folder. | Python 3.9+, NumPy, OpenCV, Pillow; HTML/JS interface with gifenc | Ready |
 | [**`samudra-manthan/`**](./samudra-manthan) | **ASCII Mythology Film.** The **Churning of the Ocean** from the Puranas, told in coloured ASCII on a 135 × 137 character grid. **Mount Mandara** rises from the sea, **Kurma** the tortoise holds it, **Vasuki** coils round it while the **Devas** (gold) and **Asuras** (red) pull, a whirlpool turns the ocean to **milk**, **Halahala** rises and is drawn into Shiva's blue light, then the treasures take their places in the sky (**Chandra**, **Kaustubha**, **Kalpavriksha**, **Lakshmi** on a lotus) before the **Amrit kalash** rises in golden rays. Scenery is built from mathematical fields (wave phase, spiral arms, ridge angles) with depth layering; readable captions are drawn in a larger character layer placed above Instagram's caption area. | Python 3.9+, NumPy, OpenCV, Pillow, pygame-ce, imageio-ffmpeg, DejaVu fonts | Ready |
 | [**`shiva-line-art/`**](./shiva-line-art) | **Animated Line Art.** Turns a picture into a **detailed ink line drawing** (CLAHE contrast, bilateral smoothing, **XDoG** ink filter, speck removal) and animates it as **941 gold pen strokes that bloom outward from the third eye**. Each stroke is a traced skeleton path that reveals the real ink line beneath it, so every detail and line weight is kept. At the end the painting's colours glow in under the lines with the title **HAR HAR MAHADEV**, then it fades for a clean loop. Also saves three stills (black-on-white paper, gold on dark, colour). Works with any image via `--image`. | Python 3.9+, NumPy, OpenCV, Pillow, scikit-image, cairocffi, imageio-ffmpeg | Ready |
+| [**`brahma-kamal/`**](./brahma-kamal) | **3D Glyph-Particle Bloom (Seamless Loop).** The night-blooming **Brahma Kamal** drawn with **43,449 glowing text characters in real 3D**. At midnight over a moonlit pond, an amber bud on a long curved stem lifts its head and **blooms**: 18 amber sepals fold back, **three layers of white petals (14, 12, 10) spring open** one after another on damped springs, 70 gold-tipped stamens fan out and the 9-ray stigma opens. Every character knows its petal and position, so the petals truly unfold in 3D. Moonlight on each surface normal picks the character (`.:-=+*o%#@`); fireflies, rising fragrance glints and a pond reflection, then the flower closes so the Reel loops. | Python 3.9+, NumPy, OpenCV, Pillow, imageio-ffmpeg, DejaVu fonts | Ready |
+| [**`city-snowfall/`**](./city-snowfall) | **Procedural Night Scene (Seamless Loop).** Snow over a city at night: a winter-blue sky with a hazy moon, **three layers of buildings** with warm lit windows and snow on the rooftops, fog between the layers, and street lamps whose light cones warm the flakes drifting through them. Snow falls at **three depths** (fine distant flakes, mid flakes, big soft flakes past the lens). Every flake travels a whole number of screen heights per loop and the windows switch on the same cycle, so the 15 s Reel **loops seamlessly**. | Python 3.9+, NumPy, OpenCV, imageio-ffmpeg | Ready |
+| [**`mayura-peacock/`**](./mayura-peacock) | **Glyph-Particle Morph (Loop).** **43,366 text characters** gather from drifting gold dust into a peacock whose tail **springs open into a fan of ~100 feathers** with real eyespots (navy `@`, teal `O`, green `o`, gold `*`, copper `+`) and barbs drawn as direction strokes (`- \ \| /`). A shimmer rolls across the eyes, the feathers rattle, then everything **swirls into a vortex and reforms as a lotus** on still water, matched particle to particle by angle. Iridescent cobalt-to-teal body, crest, a long reflection and the title. | Python 3.9+, NumPy, OpenCV, Pillow, imageio-ffmpeg, DejaVu fonts | Ready |
+| [**`vasuki-naag/`**](./vasuki-naag) | **3D Surfel Particle Formation.** **Vasuki, King of the Nagas**, a pearl-white serpent with **seven crowned cobra hoods**, built as a full 3D model of **~2 million surface particles** and rendered by a small **C engine** (OpenMP). Golden dust swirls through a dark temple and gathers grain by grain: tail → coils → trunk → central hood → six side hoods → jewelled collars → crowns → eyes. Then the **awakening**: all hoods flare, the heads rear up, sparks fly and an aureole blazes. Overlapping scales, belly plates, head shields, gold filigree, ruby/emerald/pearl crowns, ambient occlusion, soft shadows, a **mirror reflection** in the polished floor, swaying heads, **forked tongues that flick**, light sweeps, and a synthesised score (drone, heartbeat, conch, serpent hiss, bells). Ends on **वासुकि · Vasuki, King of the Nagas**. | Python 3.9+, NumPy, SciPy, OpenCV, Pillow, gcc (C + OpenMP), ffmpeg | Ready |
 
 ## Repository Structure
 
@@ -47,6 +51,10 @@ Art-of-Code-and-Prompt/
 ├── ascii-image-generator/    # Any image -> coloured ASCII art (PNG / GIF / sticker), with a browser interface
 ├── samudra-manthan/          # The Churning of the Ocean, told in coloured ASCII
 ├── shiva-line-art/           # Detailed line art drawn by pen strokes blooming from the third eye
+├── brahma-kamal/             # Brahma Kamal blooming at midnight, 43k glowing characters in 3D
+├── city-snowfall/            # Snow over a city at night, three depths of flakes, seamless loop
+├── mayura-peacock/           # Glyph peacock: fan opens, shimmers, swirls into a lotus
+├── vasuki-naag/              # Seven-hooded Vasuki from ~2M particles, C surfel renderer, with sound
 └── README.md                 # Repository overview & usage guide
 ```
 
@@ -61,11 +69,11 @@ cd Art-of-Code-and-Prompt
 ### 2. Install Everything at Once (optional)
 Every Python project needs **Python 3.9+** (`mountain-day-and-night` and `floating-temple-island` only need a browser). This single command covers all of them:
 ```bash
-python -m pip install numpy opencv-python pillow pygame-ce imageio-ffmpeg chess scikit-image cairocffi pytest
+python -m pip install numpy scipy opencv-python pillow pygame-ce imageio-ffmpeg chess scikit-image cairocffi pytest
 ```
-*`imageio-ffmpeg` bundles its own ffmpeg, so nothing else needs installing. Each project's own requirements are listed below.*
+*`imageio-ffmpeg` bundles its own ffmpeg, so nothing else needs installing, except for `vasuki-naag`, which also needs **gcc** and **ffmpeg** on your PATH (see its section). Each project's own requirements are listed below.*
 
-Every project has tests: run `python -m pytest tests` inside its folder.
+Every project except `city-snowfall` has tests: run `python -m pytest tests` inside its folder.
 
 ---
 
@@ -667,6 +675,127 @@ python -m pip install numpy opencv-python pillow scikit-image cairocffi imageio-
 
 ---
 
+### 🌸 `brahma-kamal`
+
+```bash
+cd brahma-kamal
+```
+
+#### Required Packages
+```bash
+python -m pip install numpy opencv-python pillow imageio-ffmpeg
+```
+
+#### Commands
+* **Export the Instagram Reel (1080×1920, 22 s, loops):**
+  ```bash
+  python main.py --export brahma_kamal.mp4
+  ```
+* **Save a Still at Full Bloom:**
+  ```bash
+  python main.py --still 12.5      # brahma_kamal_still.png
+  ```
+
+#### Common CLI Options
+`--size 1080x1920` · `--fps 30` · `--export FILE.mp4` · `--still SECONDS`
+
+*How it works: each character stores its petal layer, petal and position on the petal; every frame the 3D flower is rebuilt from each layer's opening angle (damped springs: overshoot, then settle), viewed by a slowly turning perspective camera and lit by the moon. Brightness picks the character, petal edges use stroke characters, and glyphs are splatted additively with `np.bincount`.*
+
+---
+
+### ❄️ `city-snowfall`
+
+```bash
+cd city-snowfall
+```
+
+#### Required Packages
+```bash
+python -m pip install numpy opencv-python imageio-ffmpeg
+```
+
+#### Commands
+* **Export the Instagram Reel (1080×1920, 15 s, seamless loop):**
+  ```bash
+  python snowfall.py --export city_snowfall.mp4
+  ```
+* **Save One Frame:**
+  ```bash
+  python snowfall.py --still snowfall.png
+  ```
+
+#### Common CLI Options
+`--export FILE.mp4` · `--still FILE.png`
+
+*Why it loops: every flake travels a whole number of screen heights in 15 s, and the few windows that switch on and off follow the same cycle, so the last frame leads straight into the first.*
+
+---
+
+### 🦚 `mayura-peacock`
+
+```bash
+cd mayura-peacock
+```
+
+#### Required Packages
+```bash
+python -m pip install numpy opencv-python pillow imageio-ffmpeg
+```
+
+#### Commands
+* **Export the Instagram Reel (1080×1920, 20 s, loops):**
+  ```bash
+  python main.py --export mayura.mp4
+  ```
+* **Save a Still with the Fan Fully Open:**
+  ```bash
+  python main.py --still 10.5      # mayura_still.png
+  ```
+
+#### Common CLI Options
+`--size 1080x1920` · `--fps 30` · `--export FILE.mp4` · `--still SECONDS`
+
+*Timeline: gold dust gathers into the peacock (body first, then outward) → the tail springs open, middle feathers first → shimmer across the eyespots and a feather rattle → vortex → the lotus forms on still water. The peacock and the lotus use the same number of particles, mapped one to one by angle.*
+
+---
+
+### 🐍 `vasuki-naag`
+
+```bash
+cd vasuki-naag
+```
+
+#### Required Packages
+```bash
+python -m pip install -r requirements.txt      # numpy, scipy, opencv-python, pillow, pytest
+```
+Also needs **gcc** (the renderer `vasuki/surfel.c` is compiled automatically on first run) and **ffmpeg** on your PATH.
+* Linux / macOS: `gcc` and `ffmpeg` from your package manager (or Xcode command-line tools).
+* Windows: install **MinGW-w64** for `gcc` and add **ffmpeg** to PATH, or use **WSL**.
+
+#### Commands
+* **Export the Instagram Reel with Sound (1080×1920, 32 s):**
+  ```bash
+  python main.py                                # -> out/vasuki_naag_reel.mp4
+  ```
+* **Save Stills:**
+  ```bash
+  python main.py --still 14.7 20 24             # out/still_14.70.png, ...
+  ```
+* **Quick Half-Size Preview of a Section:**
+  ```bash
+  python main.py --scale 0.5 --preview 10 16
+  ```
+
+#### Common CLI Options
+`--out FILE.mp4` · `--still SECONDS ...` · `--preview START END` · `--scale 0.5` · `--fps 30` · `--crf 16` · `--silent`
+
+*Timeline: dust in the dark temple 0–2 s → tail and coils 2–6 s → trunk, central hood, then six side hoods 6–11 s → collars, crowns and eyes 11–13.9 s → **awakening** at 14.3 s (hoods flare, sparks, conch) → alive: swaying heads, tongue flicks, light sweeps, camera push-in 15–26 s → title 26.6–32 s.*
+
+*Pipeline: `geometry.py` samples every part evenly by arc length → `patterns.py` bakes scales, plates, shields and gold into normals and colours → `bake.py` computes ambient occlusion and soft shadows once → `surfel.c` animates, lights and splats the particles (depth pass, then Gaussian blending on the visible surface) → `scene.py` adds the ray-cast temple, floor reflection, sparks, bloom and title → `audio.py` writes the score.*
+
+---
+
 ## Render Times (approximate, 1080×1920 at 30 fps)
 
 | Project | Length | Render time* |
@@ -688,6 +817,10 @@ python -m pip install numpy opencv-python pillow scikit-image cairocffi imageio-
 | `ascii-image-generator` | still image / GIF | instant / a few seconds |
 | `samudra-manthan` | ~47 s | ~1.5–2 min |
 | `shiva-line-art` | ~18 s | ~45 s |
+| `brahma-kamal` | 22 s loop | ~2.5 min |
+| `city-snowfall` | 15 s loop | ~5 min |
+| `mayura-peacock` | 20 s loop | ~1.5 min |
+| `vasuki-naag` | 32 s (with sound) | ~20 min |
 
 \*Measured on a 2-core CPU with no GPU; most machines will be faster.
 

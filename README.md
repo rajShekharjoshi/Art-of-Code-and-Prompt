@@ -10,7 +10,7 @@ Each project renders straight to an Instagram-ready **1080×1920 MP4 Reel**.
 | :--- | :--- | :--- | :--- |
 | [**`sudarshan-chakra/`**](./sudarshan-chakra) | **Pointillism (Stipple) Animation.** A fire-only colour palette (`saffron`, `gold`, `ember`, `solar`) Sudarshan Chakra rendered from ~30,000 dots per frame. Floating dust spirals in along a polar path to form a 10-part wheel (core, hub, inner rings, lotus petals, spokes + jewels, beaded ring, rim, 32 extruded saw-tooth blades, flame aura, and a counter-rotating halo), followed by spin physics, rising embers, tangential grinder sparks, bloom glow, and a climax flare. | Python 3.9+, NumPy, pygame-ce, imageio-ffmpeg (H.264 MP4) | Live |
 | [**`shadow-blade/`**](./shadow-blade) | **Ink-Wash Stipple Character Animation.** An original hooded swordsman drawn in ~35,000 dots on misty paper (charcoal, paper white, maple orange). A 2D rig with **two-bone IK** arms and legs, a keyframed performance (head lift → sword draw → wind-up → rising cut → follow-through), a rust scarf and long coat that billow and lag behind his motion, and a blade that is hidden while inside the scabbard. The cut leaves a dotted **ink crescent** and **slices falling maple leaves in two**; the halves fly apart and crumble. Camera push-in, impact shake, drifting fog, and a quote that gathers from ink dust: *"When shadow / and blade unite, / no enemy stands."* | Python 3.9+, NumPy, OpenCV, Pillow, pygame-ce, imageio-ffmpeg | Ready |
-| [**`cliff_temple/`**](./cliff_temple) | **Particle-Assemble Image Reel.** Turns any image into a four-act Reel: **(1)** ~230,000 glowing particles swirl in on curved Bézier paths and lock into the picture, building outward from a focus point; **(2)** the mosaic melts into the crisp image under a sweep of light; **(3)** the camera pans or zooms across it while sakura petals drift and the light source twinkles; **(4)** the picture dissolves into dust blown toward the light, ending on the opening frame so it **loops seamlessly**. Works in vertical (1080×1920) and full-screen landscape (1920×1080). | Python 3.9+, NumPy, OpenCV, Pillow, imageio-ffmpeg | Ready |
+| [**`cliff-temple/`**](./cliff-temple) | **Particle-Assemble Image Reel.** Turns any image into a four-act Reel: **(1)** ~230,000 glowing particles swirl in on curved Bézier paths and lock into the picture, building outward from a focus point; **(2)** the mosaic melts into the crisp image under a sweep of light; **(3)** the camera pans or zooms across it while sakura petals drift and the light source twinkles; **(4)** the picture dissolves into dust blown toward the light, ending on the opening frame so it **loops seamlessly**. Works in vertical (1080×1920) and full-screen landscape (1920×1080). | Python 3.9+, NumPy, OpenCV, Pillow, imageio-ffmpeg | Ready |
 | [**`ascii-garden/`**](./ascii-garden) | **3D ASCII / Text Art.** A night garden where **everything is written in letters**: rose petals spell `rose`, tulips spell `tulip`, sunflowers ring `@ # %` seed discs with `sunflower` rays; plus lavender, marigold borders, daisies, jasmine and water lilies on a `~ -` pond. Stems are sentences climbing from the soil, the path is a sentence written on stones, and the sky is a sentence wrapped round the horizon with an `@ O o` moon. 3D points are projected into a character grid with a **z-buffer**, and the camera walks through the garden as it grows. | Python 3.9+, NumPy, OpenCV, Pillow, imageio-ffmpeg, DejaVu Sans Mono | Ready |
 | [**`whale-blow/`**](./whale-blow) | **Pointillism Ocean Animation.** A luminous humpback-shaped whale of ~25,000 dots rises from the moonlit deep, breaks the surface, blows a **V-shaped spout** that drifts into mist, arches its back, then **lifts its flukes** high (rolling to show them broadside, water streaming off the serrated trailing edge) and dives, leaving a column of bubbles. A spine + profile body with throat grooves, wing-like flippers, rim and moon lighting, light shafts, a rippling surface with a moon glint, and one particle pool for white water, spray, mist, drips and bubbles. Themes: `ocean`, `arctic`, `biolum`, `violet`. | Python 3.9+, NumPy, OpenCV, pygame-ce, imageio-ffmpeg | Ready |
 | [**`fishes-in-pond/`**](./fishes-in-pond) | **Procedural Realistic-Style Animation (Seamless Loop).** Five koi (**kohaku, showa, ogon, tancho, asagi**) seen from above in a sunlit pebble pond. Each skin texture is **warped onto a swimming spine** that follows its path by arc length, with a travelling S-wave, rounded shading, a wet back highlight, translucent paddling fins and a flowing tail. Moving **caustic light**, soft floor shadows, depth haze, refraction, ripple rings, lily pads with a water lily, drifting petals and sky glints. Every motion completes whole cycles in 20 s, so the last frame **equals the first, pixel for pixel**. | Python 3.9+, NumPy, OpenCV, Pillow, imageio-ffmpeg | Ready |
@@ -29,6 +29,13 @@ Each project renders straight to an Instagram-ready **1080×1920 MP4 Reel**.
 | [**`city-snowfall/`**](./city-snowfall) | **Procedural Night Scene (Seamless Loop).** Snow over a city at night: a winter-blue sky with a hazy moon, **three layers of buildings** with warm lit windows and snow on the rooftops, fog between the layers, and street lamps whose light cones warm the flakes drifting through them. Snow falls at **three depths** (fine distant flakes, mid flakes, big soft flakes past the lens). Every flake travels a whole number of screen heights per loop and the windows switch on the same cycle, so the 15 s Reel **loops seamlessly**. | Python 3.9+, NumPy, OpenCV, imageio-ffmpeg | Ready |
 | [**`mayura-peacock/`**](./mayura-peacock) | **Glyph-Particle Morph (Loop).** **43,366 text characters** gather from drifting gold dust into a peacock whose tail **springs open into a fan of ~100 feathers** with real eyespots (navy `@`, teal `O`, green `o`, gold `*`, copper `+`) and barbs drawn as direction strokes (`- \ \| /`). A shimmer rolls across the eyes, the feathers rattle, then everything **swirls into a vortex and reforms as a lotus** on still water, matched particle to particle by angle. Iridescent cobalt-to-teal body, crest, a long reflection and the title. | Python 3.9+, NumPy, OpenCV, Pillow, imageio-ffmpeg, DejaVu fonts | Ready |
 | [**`vasuki-naag/`**](./vasuki-naag) | **3D Surfel Particle Formation.** **Vasuki, King of the Nagas**, a pearl-white serpent with **seven crowned cobra hoods**, built as a full 3D model of **~2 million surface particles** and rendered by a small **C engine** (OpenMP). Golden dust swirls through a dark temple and gathers grain by grain: tail → coils → trunk → central hood → six side hoods → jewelled collars → crowns → eyes. Then the **awakening**: all hoods flare, the heads rear up, sparks fly and an aureole blazes. Overlapping scales, belly plates, head shields, gold filigree, ruby/emerald/pearl crowns, ambient occlusion, soft shadows, a **mirror reflection** in the polished floor, swaying heads, **forked tongues that flick**, light sweeps, and a synthesised score (drone, heartbeat, conch, serpent hiss, bells). Ends on **वासुकि · Vasuki, King of the Nagas**. | Python 3.9+, NumPy, SciPy, OpenCV, Pillow, gcc (C + OpenMP), ffmpeg | Ready |
+| [**`doomsday-multiverse/`**](./doomsday-multiverse) | **Five Rendering Techniques, One Reel.** *DOOMSDAY: The Multiverse Is Breaking*, a 48 s original sci-fi short in five scenes, each drawn a different way: **(1)** an ASCII terminal on a physical **CRT model** (barrel glass, aperture grille, scanlines) detects two Earths converging; **(2)** **per-pixel ray tracing** of the two worlds colliding (procedural continents, ocean glint, city lights, 3D cellular lava cracks, 220,000 ejecta particles, shockwave); **(3)** an **SDF sphere-traced** gold doomsday clock with raised numerals, gears and soft shadows that ticks to midnight and opens like an iris; **(4)** a **procedural shader** flight down a portal with windows onto four other worlds; **(5)** a **DDA voxel city** at night whose sky **shatters like glass** (Voronoi shards) to show the burning twin Earth. All characters and designs are original. Synthesised score. | Python 3.9+, NumPy, SciPy, OpenCV, Pillow, gcc (C + OpenMP), ffmpeg | Ready |
+| [**`hello-world-earth/`**](./hello-world-earth) | **3D Word Globe.** The Earth built from **24,000 hellos in 142 languages**, each landing on a country that speaks it (real Natural Earth borders, regional languages for Indian states, Tibet, Quebec, Wales, Hawaii and more). A **golden wave** starts in India and sweeps the planet as it turns a full circle; the camera **dives over India** to read every state's script; glowing **great-circle arcs** carry hellos between continents; the **sun rises over the limb** with a lens flare; it ends typing `Hello, World.` Per-pixel ray-sphere globe (terminator, ocean glint, clouds, Fresnel atmosphere) with affine word sprites that foreshorten on the curve. Live counters, synthesised sound. | Python 3.9+, NumPy, SciPy, OpenCV, Pillow, Matplotlib, gcc (C + OpenMP), ffmpeg | Ready |
+| [**`jasmine-bloom/`**](./jasmine-bloom) | **3D Word Plant.** A jasmine bush written in **22,000 words for jasmine in 74 languages** (मोगरा, மல்லிகை, 茉莉花, Gelsomino...). Words fall from a moonlit sky and **grow it from the ground**: a soil mound, stems that rise and branch, leaves that **unfold in opposite pairs**, long pink-tinged buds, then two thirds of them **open into white star flowers** with a flash and a golden centre. The camera dives into one flower to read the petals, fragrance rises as glowing motes and the bush sways in the breeze. Text runs along stems, veins and petals and is never mirrored. Night pad, crickets, chimes. | Python 3.9+, NumPy, SciPy, OpenCV, Pillow, gcc (C + OpenMP), ffmpeg | Ready |
+| [**`heart-of-thanks/`**](./heart-of-thanks) | **Beating Anatomical Heart in Words.** **20,000 thank-yous in 111 languages** build a human heart from the apex up: ventricles, atria, the **aortic arch and its branches**, pulmonary arteries and veins (arteries red, veins blue), then the **coronary arteries trace in gold** while a monitor shows a flat line. At 9.3 s: **the first heartbeat**. It beats at 68 bpm (atria squeeze, ventricles contract, arteries swell), an **electrical wave** runs over the surface every beat, a PQRST trace runs on the monitor, and the camera dives to read the muscle. *"Gratitude is the one language every heart already speaks."* Lub-dub soundtrack. | Python 3.9+, NumPy, SciPy, OpenCV, Pillow, gcc (C + OpenMP), ffmpeg | Ready |
+| [**`chai-cup/`**](./chai-cup) | **3D Word Tea Cup.** A porcelain cup and saucer with a gilded rim, written in **18,000 words for tea in 92 languages**. The saucer settles, the cup builds from foot to rim, **tea pours in as a falling stream of words**, the level rises and swirls, and **steam curls up in six wavering wisps**. The camera looks down into the tea, then the twist: every word changes colour into its family, **cha** (52 languages, came mostly over land) or **te** (39 languages, came mostly by sea). *"Two words for it. One cup for everyone."* Rain at the window, a porcelain clink and a pour that rises in pitch. | Python 3.9+, NumPy, SciPy, OpenCV, Pillow, gcc (C + OpenMP), ffmpeg | Ready |
+| [**`neon-mandala/`**](./neon-mandala) | **Turtle Generative Art.** A layered **neon mandala** drawn live with only **`turtle` + `colorsys`**: a starfield, a ring of pulsing dots, 36 outer and 24 inner petals made of arcs, a ring of beads, an **8-lobed hypotrochoid rosette**, a twisted square spiral and a glowing core. Every stroke is drawn three times (wide and dim → mid → thin and bright) to fake a neon glow, and each layer sweeps the colour wheel from a different start. Records as a Reel straight from the window. | Python 3.9+ with tkinter (standard library: `turtle`, `colorsys`) | Ready |
+| [**`neon-name/`**](./neon-name) | **Type-Your-Name Neon Garden (Turtle).** Type a name and **turtle + colorsys** draw it as a neon sign in a garden of light: a gold crescent moon, a **double lavender frame** with curled corners, vines that grow outward with leaves and blossoms, **roses and tulips blooming on the corners**, the name stroke by stroke in **teal fading to lavender** with a glowing pen tip, an underline swash with a heart, a power-on flash, then **fireflies drift, petals fall and stars twinkle**. Its own single-stroke A–Z neon alphabet. Includes a Reel builder: code scrolling under the hook → terminal typing the name → the turtle window drawing it → *"Comment your name"*. | Python 3.9+ with tkinter; reel builder: NumPy, OpenCV, Pillow, Pygments, ffmpeg | Ready |
 
 ## Repository Structure
 
@@ -36,7 +43,7 @@ Each project renders straight to an Instagram-ready **1080×1920 MP4 Reel**.
 Art-of-Code-and-Prompt/
 ├── sudarshan-chakra/         # Pointillism Sudarshan Chakra engine (Chitrakatha FX)
 ├── shadow-blade/             # Ink-wash stipple swordsman: IK rig, sword cut, cuttable leaves, quote
-├── cliff_temple/             # Particle-assemble Reel of the cliff temple (works on any image)
+├── cliff-temple/             # Particle-assemble Reel of the cliff temple (works on any image)
 ├── ascii-garden/             # A walk through a 3D garden written in ASCII letters and sentences
 ├── whale-blow/               # Pointillism whale: rise, spout, fluke-up, dive
 ├── fishes-in-pond/           # Koi pond from above, procedural shading, seamless 20 s loop
@@ -55,6 +62,13 @@ Art-of-Code-and-Prompt/
 ├── city-snowfall/            # Snow over a city at night, three depths of flakes, seamless loop
 ├── mayura-peacock/           # Glyph peacock: fan opens, shimmers, swirls into a lotus
 ├── vasuki-naag/              # Seven-hooded Vasuki from ~2M particles, C surfel renderer, with sound
+├── doomsday-multiverse/      # 5 scenes, 5 techniques: CRT ASCII, ray tracing, SDF clock, portal shader, voxel city
+├── hello-world-earth/        # The Earth built from 24,000 hellos in 142 languages, word sprites on a ray-traced globe
+├── jasmine-bloom/            # A jasmine bush grown from 22,000 words for jasmine in 74 languages
+├── heart-of-thanks/          # An anatomical heart from 20,000 thank-yous in 111 languages that starts beating
+├── chai-cup/                 # A cup of tea from 18,000 words for tea in 92 languages; the cha / te split
+├── neon-mandala/             # Neon mandala drawn live with turtle + colorsys
+├── neon-name/                # Type your name: a neon garden sign drawn with turtle + colorsys, plus a Reel builder
 └── README.md                 # Repository overview & usage guide
 ```
 
@@ -69,11 +83,11 @@ cd Art-of-Code-and-Prompt
 ### 2. Install Everything at Once (optional)
 Every Python project needs **Python 3.9+** (`mountain-day-and-night` and `floating-temple-island` only need a browser). This single command covers all of them:
 ```bash
-python -m pip install numpy scipy opencv-python pillow pygame-ce imageio-ffmpeg chess scikit-image cairocffi pytest
+python -m pip install numpy scipy opencv-python pillow pygame-ce imageio-ffmpeg chess scikit-image cairocffi matplotlib pygments pytest
 ```
-*`imageio-ffmpeg` bundles its own ffmpeg, so nothing else needs installing, except for `vasuki-naag`, which also needs **gcc** and **ffmpeg** on your PATH (see its section). Each project's own requirements are listed below.*
+*`imageio-ffmpeg` bundles its own ffmpeg, so nothing else needs installing, except for the projects with a small C renderer (`vasuki-naag`, `doomsday-multiverse`, `hello-world-earth`, `jasmine-bloom`, `heart-of-thanks`, `chai-cup`), which also need **gcc** and **ffmpeg** on your PATH (see the `vasuki-naag` section for Windows). The two turtle projects (`neon-mandala`, `neon-name`) only need Python with **tkinter**, which ships with the standard installers for Windows and macOS (on Linux: `sudo apt install python3-tk`). Each project's own requirements are listed below.*
 
-Every project except `city-snowfall` has tests: run `python -m pytest tests` inside its folder.
+Every Python project except `city-snowfall`, `neon-mandala` and `neon-name` has tests: run `python -m pytest tests` inside its folder.
 
 ---
 
@@ -153,10 +167,10 @@ python -m pip install numpy opencv-python pillow pygame-ce imageio-ffmpeg
 
 ---
 
-### ✨ `cliff_temple`
+### ✨ `cliff-temple`
 
 ```bash
-cd cliff_temple
+cd cliff-temple
 ```
 
 #### Required Packages
@@ -796,13 +810,226 @@ Also needs **gcc** (the renderer `vasuki/surfel.c` is compiled automatically on 
 
 ---
 
+### 💥 `doomsday-multiverse`
+
+```bash
+cd doomsday-multiverse
+```
+
+#### Required Packages
+```bash
+python -m pip install -r requirements.txt      # numpy, scipy, opencv-python, pillow, pytest
+```
+Also needs **gcc** (the four C renderers in `multiverse/c/` are compiled on first run) and **ffmpeg** on your PATH.
+
+#### Commands
+* **Export the Instagram Reel with Sound (1080×1920, 48 s):**
+  ```bash
+  python main.py                                # -> out/doomsday_multiverse.mp4
+  ```
+* **Render One Scene Only:**
+  ```bash
+  python main.py --scene clock --scale 0.5      # terminal | worlds | clock | portal | city
+  ```
+* **Save Stills:**
+  ```bash
+  python main.py --still 15.9 24.6 45.8
+  ```
+
+#### Common CLI Options
+`--out FILE.mp4` · `--still SECONDS ...` · `--scene NAME` · `--scale 0.5` · `--fps 30` · `--crf 17` · `--silent`
+
+*Timeline: terminal 0–8.6 s → worlds collide 8.6–19 s → doomsday clock 19–29.6 s → portal 29.6–36.2 s → shattered sky 36.2–48 s. Every scene is its own technique: `terminal.py` (glyph grid + CRT), `c/planets.c` (ray tracing), `c/clock.c` (SDF sphere tracing), `c/portal.c` (procedural shader), `c/city.c` (DDA voxels) + Voronoi glass in `city.py`. All characters and designs are original.*
+
+---
+
+### 🌍 `hello-world-earth`
+
+```bash
+cd hello-world-earth
+```
+
+#### Required Packages
+```bash
+python -m pip install -r requirements.txt      # numpy, scipy, opencv-python, pillow, matplotlib, pytest
+```
+Also needs **gcc** (the word-sprite drawer `hello/c/sprites.c` is compiled on first run) and **ffmpeg** on your PATH.
+
+#### Commands
+* **Export the Instagram Reel with Sound (1080×1920, 34 s):**
+  ```bash
+  python main.py                                # -> out/hello_world_earth_reel.mp4
+  ```
+* **Half-Size Preview / Stills:**
+  ```bash
+  python main.py --scale 0.5
+  python main.py --still 2 14 31
+  ```
+
+#### Common CLI Options
+`--out FILE.mp4` · `--still SECONDS ...` · `--scale 0.5` · `--crf 17` · `--silent`
+
+*Timeline: storm of hellos 0–1 s → golden wave from India around the planet 1–11.6 s → dive over India 11.6–16.9 s → arcs between continents 16.9–24 s → sunrise over the limb 24–29 s → `Hello, World.` 29–34 s. Languages and their countries and regions live in `hello/greetings.py`; borders come from Natural Earth (world-atlas, `data/`), cached to `data/country_map.npz` after the first run.*
+
+---
+
+### 🌼 `jasmine-bloom`
+
+```bash
+cd jasmine-bloom
+```
+
+#### Required Packages
+```bash
+python -m pip install -r requirements.txt      # numpy, scipy, opencv-python, pillow, pytest
+```
+Also needs **gcc** and **ffmpeg** on your PATH.
+
+#### Commands
+* **Export the Instagram Reel with Sound (1080×1920, 33 s):**
+  ```bash
+  python main.py                                # -> out/jasmine_bloom_reel.mp4
+  ```
+* **Stills:**
+  ```bash
+  python main.py --still 6 16 28
+  ```
+
+#### Common CLI Options
+`--out FILE.mp4` · `--still SECONDS ...` · `--scale 0.5` · `--crf 17` · `--silent`
+
+*Timeline: words fall 0–1.5 s → soil, stems, branches, leaves and buds 1.5–9 s → buds open 9–14 s → dive into a flower 14.2–19.6 s → breeze and fragrance 19.6–26.5 s → quote 26.5–33 s. The plant (Bezier stems, decussate leaves, flowers that open from a twisted bud) is in `jasmine/plant.py`; the 74 words are in `jasmine/words.py`.*
+
+---
+
+### ❤️ `heart-of-thanks`
+
+```bash
+cd heart-of-thanks
+```
+
+#### Required Packages
+```bash
+python -m pip install -r requirements.txt      # numpy, scipy, opencv-python, pillow, pytest
+```
+Also needs **gcc** and **ffmpeg** on your PATH.
+
+#### Commands
+* **Export the Instagram Reel with Sound (1080×1920, 32 s):**
+  ```bash
+  python main.py                                # -> out/heart_of_thanks_reel.mp4
+  ```
+* **Stills (first beat, close-up, quote):**
+  ```bash
+  python main.py --still 9.4 17 27
+  ```
+
+#### Common CLI Options
+`--out FILE.mp4` · `--still SECONDS ...` · `--scale 0.5` · `--crf 17` · `--silent`
+
+*Timeline: words gather 0–1 s → ventricles 1–4.5 s → atria 3.5–6.5 s → great vessels 5–8 s → coronaries and the flat line 7.6–9 s → **first beat 9.3 s** → beating with the electrical wave → dive to the LAD artery 14.6–19.8 s → quote from 25.6 s. Anatomy (ellipsoid chambers, swept vessels, projected coronaries) and the beat deformation are in `heart/model.py`; 68 bpm is set by `PERIOD`.*
+
+---
+
+### ☕ `chai-cup`
+
+```bash
+cd chai-cup
+```
+
+#### Required Packages
+```bash
+python -m pip install -r requirements.txt      # numpy, scipy, opencv-python, pillow, pytest
+```
+Also needs **gcc** and **ffmpeg** on your PATH.
+
+#### Commands
+* **Export the Instagram Reel with Sound (1080×1920, 32 s):**
+  ```bash
+  python main.py                                # -> out/chai_cup_reel.mp4
+  ```
+* **Stills (steam, close-up, cha/te split):**
+  ```bash
+  python main.py --still 14 18 23
+  ```
+
+#### Common CLI Options
+`--out FILE.mp4` · `--still SECONDS ...` · `--scale 0.5` · `--crf 17` · `--silent`
+
+*Timeline: saucer 1–3 s → cup and handle 3–7 s → the pour 7.2–11.4 s → steam from 11 s → look into the tea 15.4–20.4 s → **cha / te split** 20.9–26.4 s → quote from 26.8 s. Every word's family (`cha`, `te` or `other`) is listed in `chai/words.py`; Portuguese *chá* (cha that came by sea) and Burmese *lahpet* (neither root) are the noted exceptions.*
+
+---
+
+### 🌀 `neon-mandala`
+
+```bash
+cd neon-mandala
+```
+
+#### Required Packages
+None beyond Python with **tkinter** (`turtle` and `colorsys` are in the standard library).
+
+#### Commands
+* **Draw It in a Window (900×900):**
+  ```bash
+  python neon_mandala.py
+  ```
+* **Reel-Sized Window (1080×1920) to Screen-Record:**
+  ```bash
+  python neon_mandala.py --reel
+  ```
+* **Draw Instantly:**
+  ```bash
+  python neon_mandala.py --fast
+  ```
+
+*Click the window to close it. The finished drawing is also saved as `neon_mandala.eps` (convert with Ghostscript or any vector editor). Layers, from the outside in: starfield → pulsing dot ring → 36 outer petals → 24 inner petals → bead ring → 8-lobed hypotrochoid (`R, r, d = 8, 3, 6.5`) → square spiral → glowing core.*
+
+---
+
+### ✨ `neon-name`
+
+```bash
+cd neon-name
+```
+
+#### Required Packages
+The sign itself needs only Python with **tkinter**. The Reel builder in `reel/` needs:
+```bash
+python -m pip install numpy opencv-python pillow pygments
+```
+plus **ffmpeg** on your PATH.
+
+#### Commands
+* **Draw Your Name:**
+  ```bash
+  python neon_name.py              # asks: Enter your name:
+  python neon_name.py Rahul        # or pass it in
+  ```
+* **Reel-Sized Window (1080×1840) to Screen-Record:**
+  ```bash
+  python neon_name.py Rahul --reel
+  ```
+* **Build the Full Reel for a Name** (record the window first; on Linux with Xvfb + `ffmpeg -f x11grab`, or any screen recorder):
+  ```bash
+  cd reel
+  python make_reel.py ../recording.mp4 rahul_reel.mp4     # set NAME at the top of make_reel.py
+  ```
+
+#### Common CLI Options
+`NAME` · `--reel` (1080×1840 window) · `--noclick` (draw, idle 9 s, then close: for recording)
+
+*Order: moon → double frame → vines and blossoms → roses and tulips → the name (teal → lavender) → swash and heart → power-on → fireflies, falling petals, twinkling stars. The alphabet (A–Z on a 4 × 6 grid) is `FONT`; the palette constants (`TEAL`, `LAVENDER`, `ROSE`, `LILAC`, `LEAF`, `GOLD`) are at the top of `neon_name.py`. The script prints `drawn` when the sign is finished; set `REC_DRAWN` in `make_reel.py` to that moment so the "Comment your name" card arrives right after it lights up.*
+
+---
+
 ## Render Times (approximate, 1080×1920 at 30 fps)
 
 | Project | Length | Render time* |
 | :--- | :--- | :--- |
 | `sudarshan-chakra` | 20–22 s | ~1 min |
 | `shadow-blade` | 20 s | ~2 min |
-| `cliff_temple` | 16.5 s | ~3 min |
+| `cliff-temple` | 16.5 s | ~3 min |
 | `ascii-garden` | 26 s | ~2–3 min |
 | `whale-blow` | 20 s | ~1 min |
 | `fishes-in-pond` | 20 s loop | ~4 min |
@@ -821,6 +1048,13 @@ Also needs **gcc** (the renderer `vasuki/surfel.c` is compiled automatically on 
 | `city-snowfall` | 15 s loop | ~5 min |
 | `mayura-peacock` | 20 s loop | ~1.5 min |
 | `vasuki-naag` | 32 s (with sound) | ~20 min |
+| `doomsday-multiverse` | 48 s (with sound) | ~55 min |
+| `hello-world-earth` | 34 s (with sound) | ~12 min |
+| `jasmine-bloom` | 33 s (with sound) | ~3 min |
+| `heart-of-thanks` | 32 s (with sound) | ~3 min |
+| `chai-cup` | 32 s (with sound) | ~3 min |
+| `neon-mandala` | ~23 s drawing (real time) | draws live; screen-record it |
+| `neon-name` | ~14 s drawing (real time) + 31 s Reel | draws live; Reel builder ~1.5 min |
 
 \*Measured on a 2-core CPU with no GPU; most machines will be faster.
 
